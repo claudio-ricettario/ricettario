@@ -5302,6 +5302,9 @@ function renderMenuEngineering(){
     /* crosshair */
     +'<line x1="'+acx+'" y1="'+mt+'" x2="'+acx+'" y2="'+(mt+ch)+'" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>'
     +'<line x1="'+ml+'" y1="'+acy+'" x2="'+(ml+cw)+'" y2="'+acy+'" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4,3"/>'
+    /* valori delle soglie sulle linee */
+    +'<text x="'+acx+'" y="'+(mt+ch+13)+'" font-size="10" fill="#4b5563" font-weight="700" text-anchor="middle">'+Math.round(avgPop)+' pz</text>'
+    +'<text x="'+(ml-5)+'" y="'+(acy+3.5)+'" font-size="10" fill="#4b5563" font-weight="700" text-anchor="end">€ '+avgMargine.toFixed(2)+'</text>'
     /* quadrant labels */
     +'<text x="'+(ml+6)+'" y="'+(mt+14)+'" font-size="10" fill="#6366f1" font-weight="700">? Puzzle</text>'
     +'<text x="'+(acx+6)+'" y="'+(mt+14)+'" font-size="10" fill="#b45309" font-weight="700">⭐ Star</text>'
@@ -5350,8 +5353,20 @@ function renderMenuEngineering(){
       +'</tr>';
   }).join('');
 
+  /* card delle due soglie (stesso html su schermo e nel PDF) */
+  function _meKpi(label,val,sub){
+    return '<div style="flex:1;min-width:200px;background:#fff;border:1px solid #e0ded8;border-left:4px solid #b8722a;border-radius:10px;padding:10px 16px;">'
+      +'<div style="font-size:10px;color:#888;text-transform:uppercase;letter-spacing:.5px;">'+label+'</div>'
+      +'<div style="font-size:24px;font-weight:700;color:#1a1a1a;line-height:1.2;">'+val+'</div>'
+      +'<div style="font-size:11px;color:#999;">'+sub+'</div></div>';
+  }
+  var kpiHtml='<div style="display:flex;gap:12px;flex-wrap:wrap;margin:0 0 14px;">'
+    +_meKpi('Margine medio ponderato','€ '+avgMargine.toFixed(2),'sopra questa linea = alto margine · pesato sulle vendite')
+    +_meKpi('Soglia di popolarità',Math.round(avgPop)+' pz','70% della quota attesa · '+soldItems.length+' piatti venduti')
+    +'</div>';
+
   /* salva svg e rows per la stampa */
-  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,periodo:_mePeriodo||(_g.periodo||''),hasFissi:hasFissi};
+  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,kpi:kpiHtml,periodo:_mePeriodo||(_g.periodo||''),hasFissi:hasFissi};
 
   /* build category selector — only cats present in items (pre-filter) */
   var allItems2=piatti.map(function(p,i){
@@ -5371,9 +5386,9 @@ function renderMenuEngineering(){
     +'<span style="font-size:13px;font-weight:600;color:#3d2b1f;">&#128202; Menu Engineering</span>'
     +'<input type="text" placeholder="Periodo es. Luglio 2026" value="'+(_mePeriodo||_g.periodo||'')+'" oninput="_meSavePeriodo(this.value);if(window._mePrintData)window._mePrintData.periodo=this.value;" style="font-size:12px;padding:5px 10px;border:1px solid #d0cec8;border-radius:8px;"/>'
     +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128424;&#65039; Stampa PDF</button>'
-    +'<span style="margin-left:auto;font-size:11px;color:#888;" title="Margine medio ponderato sulle vendite. Soglia di popolarità = 70% della quota di vendite attesa (1/N piatti)">Margine medio ponderato: <strong>€ '+avgMargine.toFixed(2)+'</strong> &nbsp;|&nbsp; Soglia popolarità (70%): <strong>'+Math.round(avgPop)+' pz</strong></span>'
     +'</div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">'+catBtns+'</div>'
+    +kpiHtml
     +svg
     +'<div style="margin-top:16px;overflow-x:auto;">'
     +'<table style="width:100%;border-collapse:collapse;font-size:12px;">'
@@ -5420,9 +5435,8 @@ function stampaME(){
     +'@media print{body{padding:16px;}}'
     +'</style></head><body>'
     +'<h1>&#128202; Menu Engineering</h1>'
-    +'<div class="meta">'+(periodo?'Periodo: <strong>'+periodo+'</strong> &nbsp;|&nbsp; ':'')+'Stampato il '+oggi
-    +' &nbsp;|&nbsp; Margine medio ponderato: <strong>€ '+d.avgMargine.toFixed(2)+'</strong>'
-    +' &nbsp;|&nbsp; Soglia popolarità (70%): <strong>'+Math.round(d.avgPop)+' pz</strong></div>'
+    +'<div class="meta">'+(periodo?'Periodo: <strong>'+periodo+'</strong> &nbsp;|&nbsp; ':'')+'Stampato il '+oggi+'</div>'
+    +(d.kpi||'')
     +d.svg
     +'<table><thead><tr>'
     +'<th>Piatto</th><th>Cat.</th><th style="text-align:center;">Porzioni</th>'
