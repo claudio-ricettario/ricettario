@@ -3790,11 +3790,18 @@ function renderGuida(){
       +'</ul>'
       +'<h4>Food cost "vero"</h4>'
       +'<p>Appare solo se hai salvato i Costi di gestione del periodo. Include la quota di costi fissi attribuita a ogni piatto, ponderata per coefficiente di complessità.</p>'
+      +'<h4>Composizione del prezzo di vendita</h4>'
+      +'<p>Nella card "Food cost vero" una barra a segmenti mostra <strong>dove va il prezzo di vendita</strong> di una porzione: ingredienti, le voci di costo fisso più pesanti (personale, affitto, utenze…), gli altri fissi e il <strong>margine</strong>. Ogni voce riporta importo per porzione e percentuale.</p>'
+      +'<ul>'
+      +'<li>I costi fissi sono ripartiti in base al coefficiente di complessità del piatto, non su tempi di lavoro misurati: serve a confrontare i piatti tra loro, non è un costo di manodopera preciso.</li>'
+      +'<li>Se i costi superano il prezzo il piatto è <strong>in perdita</strong>: il margine sparisce e compare un avviso rosso.</li>'
+      +'<li>Serve il prezzo di vendita del piatto; senza, al posto della barra compare un invito a inserirlo.</li>'
+      +'</ul>'
       +'</div></details>';
 
     // Costi di gestione e BEP
     h+='<details class="gs" data-tab="foodcost"><summary>&#9881; Costi di gestione e BEP</summary><div class="gb">'
-      +'<p>Accessibile da <strong>Food Cost</strong> &#x2192; <strong>&#9881; Costi di gestione</strong>.</p>'
+      +'<p>Accessibile dalla card <strong>&#9881; Costi di gestione</strong> in cima ad <strong>Analisi food cost</strong>: se non è compilata mostra un avviso giallo con <em>Compila ora</em>, altrimenti un riepilogo (periodo, costi fissi, BEP fatturato e coperti) con il pulsante <em>Modifica</em>. Cliccando la card si apre la finestra di inserimento.</p>'
       +'<h4>Come compilare il periodo</h4>'
       +'<ol>'
       +'<li>Inserisci l\'etichetta del periodo (es. "Luglio 2026").</li>'
