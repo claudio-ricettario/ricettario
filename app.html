@@ -832,6 +832,7 @@ textarea{resize:vertical;min-height:60px;}
         <div class="metric"><div class="metric-label">Food cost vero %</div><div class="metric-value" id="fc-vero-perc">-</div></div>
       </div>
       <div style="font-size:12px;color:#888;padding:0 2px;">Coeff. piatto: <span id="fc-vero-coeff">-</span> &nbsp;&middot;&nbsp; Costo/unit&agrave; pond.: <span id="fc-vero-cupp">-</span></div>
+      <div id="fc-composizione" style="margin-top:16px;border-top:1px solid #eeebe4;padding-top:14px;"></div>
     </div>
     <div class="card">
       <p style="font-size:13px;color:#666;line-height:1.7;"><strong>Food cost primario</strong>: considera solo il costo delle materie prime. Non include manodopera, utenze e ammortamenti (FC reale totale tipicamente +15&ndash;25%).</p>
@@ -3059,6 +3060,43 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo){
   document.getElementById('fc-vero-periodo').textContent=gestione.periodo||'-';
   document.getElementById('fc-vero-coeff').textContent=p.coefficiente||1;
   document.getElementById('fc-vero-cupp').textContent=eur(costoPerUnita)+'/unità pond.';
+
+  /* ── composizione del prezzo di vendita: ingredienti, costi fissi per voce, margine ── */
+  var compEl=document.getElementById('fc-composizione');
+  if(compEl){
+    if(!(ricavo>0)){
+      compEl.innerHTML='<div style="font-size:12px;color:#aaa;">Inserisci il prezzo di vendita del piatto per vedere la composizione.</div>';
+    } else {
+      var fissiTot=costoFissoPax*pax;
+      var voci=gCostiFissi.map(function(v){
+        return {nome:(v.nome||'Altro').trim()||'Altro',val:fissiTot*((parseFloat(v.importo)||0)/totaleCostiFissi)};
+      }).filter(function(v){return v.val>0;}).sort(function(a,b){return b.val-a.val;});
+      var TOP=4,seg=[{nome:'Ingredienti',val:totPrimario,col:'#44403c'}];
+      var cols=['#b8722a','#d4975a','#e3b98a','#efd5b8'];
+      voci.slice(0,TOP).forEach(function(v,i){seg.push({nome:v.nome,val:v.val,col:cols[i]});});
+      if(voci.length>TOP){seg.push({nome:'Altri fissi',val:voci.slice(TOP).reduce(function(s,v){return s+v.val;},0),col:'#cfcac2'});}
+      var margine=ricavo-totVero;
+      var inPerdita=margine<0;
+      if(!inPerdita)seg.push({nome:'Margine',val:margine,col:'#2d7d46'});
+      var base=inPerdita?totVero:ricavo;
+      var barra='<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;background:#eee;">'
+        +seg.map(function(s){var w=Math.max(0,s.val/base*100);return w>0?'<div title="'+s.nome+' '+w.toFixed(1)+'%" style="width:'+w.toFixed(2)+'%;background:'+s.col+';"></div>':'';}).join('')
+        +'</div>';
+      var leg='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px;margin-top:10px;font-size:12px;">'
+        +seg.map(function(s){
+          var pc=base>0?s.val/base*100:0;
+          return '<div style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:'+s.col+';flex-shrink:0;"></span>'
+            +'<span style="flex:1;color:#444;">'+String(s.nome).replace(/</g,'&lt;')+'</span>'
+            +'<span style="color:#888;">'+eur(s.val/pax)+'</span>'
+            +'<strong style="min-width:42px;text-align:right;">'+pc.toFixed(1)+'%</strong></div>';
+        }).join('')
+        +'</div>';
+      compEl.innerHTML='<div style="font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Dove va il prezzo di vendita (per porzione)</div>'
+        +barra+leg
+        +(inPerdita?'<div style="margin-top:8px;font-size:12px;color:#c0392b;font-weight:600;">&#9888; Piatto in perdita: costi totali superiori al ricavo di '+eur(-margine/pax)+' a porzione.</div>':'')
+        +'<div style="margin-top:8px;font-size:11px;color:#aaa;line-height:1.5;">I costi fissi sono ripartiti in base al coefficiente di complessit&agrave; del piatto, non su tempi misurati: utile per confrontare i piatti tra loro.</div>';
+    }
+  }
 }
 
 /* righe "porzioni vendute" raggruppate per categoria (collassabili) */
