@@ -903,11 +903,13 @@ textarea{resize:vertical;min-height:60px;}
       <div style="margin-top:8px;font-size:13px;color:#666;">Costo per unit&agrave; pond. (costi fissi): <strong id="gest-costo-unita">-</strong></div>
       <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;">
         <div style="display:flex;gap:8px;">
-          <button class="btn-sm" onclick="gestioneNuovoPeriodo()" style="color:#b91c1c;">&#128465; Nuovo periodo</button>
+          <button class="btn-sm" onclick="gestioneNuovoPeriodo()">&#10133; Nuovo periodo</button>
+          <button class="btn-sm" onclick="gestioneToggleStorico()" id="gest-storico-btn">&#128218; Storico</button>
           <button class="btn-sm" onclick="stampaGestione()">&#128438; Stampa</button>
         </div>
         <button class="btn-primary" onclick="saveGestione()">Salva</button>
       </div>
+      <div id="gest-storico" style="display:none;margin-top:16px;border-top:1px solid #e0ded8;padding-top:14px;"></div>
     </div>
   </div>
 
@@ -1373,6 +1375,9 @@ function esportaDati(){
     baseFoto:baseFotoData||'',
     prezzoVenditaBase:document.getElementById('prezzo-vendita')?document.getElementById('prezzo-vendita').value:''
   };
+  /* costi di gestione: periodo corrente + storico */
+  try{data.gestione=JSON.parse(localStorage.getItem('rc_gestione')||'null');}catch(e){}
+  try{data.gestioneStorico=JSON.parse(localStorage.getItem('rc_gestione_storico')||'null');}catch(e){}
   var json=JSON.stringify(data,null,2);
   var dateStr=new Date().toISOString().slice(0,10);
   var fileName='miseenplace_backup_'+dateStr+'.json';
@@ -1425,6 +1430,8 @@ function importaDati(input){
       if(data.semilavorati) semilavorati=data.semilavorati;
       if(data.piatti) piatti=data.piatti;
       if(data.fornitori) fornitori=data.fornitori;
+      if(data.gestione){try{localStorage.setItem('rc_gestione',JSON.stringify(data.gestione));}catch(x){}}
+      if(data.gestioneStorico){try{localStorage.setItem('rc_gestione_storico',JSON.stringify(data.gestioneStorico));}catch(x){}}
       if(data.baseFoto){
         baseFotoData=data.baseFoto;
         var img=document.getElementById('base-foto-img');
@@ -3229,6 +3236,7 @@ function openGestioneModal(){
   var gVendite=gestione.vendite||{};
   document.getElementById('gest-piatti-tbody').innerHTML=_gestPiattiRowsHtml(gVendite);
   gestioneUpdateUnitePond();
+  _gestRenderStorico();
   document.getElementById('gestione-modal').style.display='';
 }
 
@@ -3399,6 +3407,7 @@ function _raccogliDatiGestione(){
 
 function saveGestione(){
   _raccogliDatiGestione();
+  if(typeof scheduleSyncToGist==='function')scheduleSyncToGist();
   closeGestioneModal();
   renderFoodCost();
 }
@@ -3491,9 +3500,108 @@ function stampaGestione(){
   setTimeout(function(){win.print();},400);
 }
 
+/* ── storico periodi ── */
+function _gestStoricoLeggi(){
+  try{var a=JSON.parse(localStorage.getItem('rc_gestione_storico')||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
+}
+function _gestStoricoSalva(a){
+  try{localStorage.setItem('rc_gestione_storico',JSON.stringify(a));}catch(e){}
+  if(typeof scheduleSyncToGist==='function')scheduleSyncToGist();
+}
+function _gestCompilato(g){
+  return !!(g&&((g.costiFissi||[]).some(function(v){return parseFloat(v.importo)>0;})
+    ||(g.costiVariabili||[]).some(function(v){return parseFloat(v.importo)>0;})
+    ||parseFloat(g.scontrinoMedio)>0||parseFloat(g.copertiPeriodo)>0));
+}
+function _gestRiepilogo(g){
+  var tf=(g.costiFissi||[]).reduce(function(s,v){return s+(parseFloat(v.importo)||0);},0);
+  var tv=(g.costiVariabili||[]).reduce(function(s,v){return s+(parseFloat(v.importo)||0);},0);
+  var sc=parseFloat(g.scontrinoMedio)||0,cop=parseFloat(g.copertiPeriodo)||0;
+  var fatt=sc*cop,mc=fatt>0?((fatt-tv)/fatt*100):0;
+  var bepE=mc>0?tf/(mc/100):0;
+  return {fissi:tf,variabili:tv,scontrino:sc,coperti:cop,fatturato:fatt,bepEuro:bepE,bepCoperti:sc>0?Math.ceil(bepE/sc):0,utile:fatt-tv-tf};
+}
+function _gestArchiviaCorrente(){
+  var g={};try{g=JSON.parse(localStorage.getItem('rc_gestione')||'{}');}catch(e){}
+  if(!_gestCompilato(g))return false;
+  var st=_gestStoricoLeggi();
+  st.unshift({archiviato:new Date().toISOString(),periodo:g.periodo||'Senza nome',dati:g,riepilogo:_gestRiepilogo(g)});
+  _gestStoricoSalva(st);
+  return true;
+}
+function gestioneToggleStorico(){
+  var box=document.getElementById('gest-storico');
+  if(!box)return;
+  if(box.style.display==='none'){box.style.display='';_gestRenderStorico();}
+  else box.style.display='none';
+}
+function _gestRenderStorico(){
+  var box=document.getElementById('gest-storico');
+  if(!box)return;
+  var st=_gestStoricoLeggi();
+  var btn=document.getElementById('gest-storico-btn');
+  if(btn)btn.innerHTML='&#128218; Storico'+(st.length?' ('+st.length+')':'');
+  function fm(v){return Math.round(v).toLocaleString('it-IT')+' €';}
+  if(!st.length){
+    box.innerHTML='<div style="font-size:13px;color:#aaa;">Nessun periodo archiviato. Premendo <strong>Nuovo periodo</strong> il periodo corrente viene salvato qui.</div>';
+    return;
+  }
+  box.innerHTML='<div style="font-size:12px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Periodi archiviati</div>'
+    +st.map(function(e,i){
+      var r=e.riepilogo||_gestRiepilogo(e.dati||{});
+      var col=r.utile>=0?'#2d7d46':'#c0392b';
+      return '<div style="border:1px solid #e0ded8;border-radius:8px;padding:10px 12px;margin-bottom:8px;">'
+        +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+        +'<strong style="font-size:14px;">'+String(e.periodo).replace(/</g,'&lt;')+'</strong>'
+        +'<span style="font-size:11px;color:#aaa;">archiviato il '+new Date(e.archiviato).toLocaleDateString('it-IT')+'</span>'
+        +'<span style="margin-left:auto;display:flex;gap:6px;">'
+        +'<button class="btn-sm" onclick="gestioneRiapriPeriodo('+i+')">Riapri</button>'
+        +'<button class="btn-sm" style="color:#b91c1c;" onclick="gestioneEliminaPeriodo('+i+')">&times;</button></span></div>'
+        +'<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:6px;">'
+        +'<span>Fatturato <strong>'+fm(r.fatturato)+'</strong></span>'
+        +'<span>Costi fissi <strong>'+fm(r.fissi)+'</strong></span>'
+        +'<span>Costi variabili <strong>'+fm(r.variabili)+'</strong></span>'
+        +'<span>BEP <strong>'+fm(r.bepEuro)+'</strong> ('+(r.bepCoperti||0).toLocaleString('it-IT')+' coperti)</span>'
+        +'<span>Risultato <strong style="color:'+col+';">'+fm(r.utile)+'</strong></span>'
+        +'</div></div>';
+    }).join('');
+}
+function gestioneEliminaPeriodo(i){
+  var st=_gestStoricoLeggi();
+  if(!st[i])return;
+  if(!confirm('Eliminare definitivamente il periodo "'+st[i].periodo+'" dallo storico?'))return;
+  st.splice(i,1);_gestStoricoSalva(st);_gestRenderStorico();
+}
+function gestioneRiapriPeriodo(i){
+  var st=_gestStoricoLeggi();
+  var e=st[i];if(!e)return;
+  _raccogliDatiGestione();
+  var cur={};try{cur=JSON.parse(localStorage.getItem('rc_gestione')||'{}');}catch(x){}
+  if(!confirm('Riaprire "'+e.periodo+'"?'+(_gestCompilato(cur)?'\n\nIl periodo corrente ("'+(cur.periodo||'senza nome')+'") verrà archiviato nello storico.':'')))return;
+  if(_gestCompilato(cur)){
+    st.unshift({archiviato:new Date().toISOString(),periodo:cur.periodo||'Senza nome',dati:cur,riepilogo:_gestRiepilogo(cur)});
+    i++;
+  }
+  var dati=st[i].dati;
+  st.splice(i,1);
+  _gestStoricoSalva(st);
+  try{localStorage.setItem('rc_gestione',JSON.stringify(dati));}catch(x){}
+  if(typeof scheduleSyncToGist==='function')scheduleSyncToGist();
+  openGestioneModal();
+  _gestRenderStorico();
+  renderFoodCost();
+}
+
 function gestioneNuovoPeriodo(){
-  if(!confirm('Azzerare tutti i dati del periodo corrente?'))return;
+  _raccogliDatiGestione();
+  var cur={};try{cur=JSON.parse(localStorage.getItem('rc_gestione')||'{}');}catch(e){}
+  var haDati=_gestCompilato(cur);
+  if(!confirm(haDati
+    ?'Archiviare il periodo "'+(cur.periodo||'senza nome')+'" nello storico e iniziarne uno nuovo?\n\nI dati restano consultabili in "Storico".'
+    :'Iniziare un nuovo periodo?'))return;
+  _gestArchiviaCorrente();
   localStorage.removeItem('rc_gestione');
+  if(typeof scheduleSyncToGist==='function')scheduleSyncToGist();
   document.getElementById('gest-periodo').value='';
   document.getElementById('gest-scontrino').value='';
   document.getElementById('gest-coperti').value='';
@@ -3503,6 +3611,7 @@ function gestioneNuovoPeriodo(){
   gestioneUpdateCostiVariabili();
   document.getElementById('gest-piatti-tbody').innerHTML=_gestPiattiRowsHtml({});
   gestioneUpdateUnitePond();
+  _gestRenderStorico();
   renderFoodCost();
 }
 
@@ -3931,7 +4040,9 @@ function renderGuida(){
       +'Costo per unità pond. = totale costi fissi / &Sigma;(unità ponderate)<br>'
       +'Costo fisso / pax = costo per unità pond. &times; coefficiente piatto'
       +'</div>'
-      +'<div class="gtip">Usa <strong>Nuovo periodo</strong> a fine mese per azzerare i dati. Esporta prima se vuoi conservarli.</div>'
+      +'<h4>Nuovo periodo e Storico</h4>'
+      +'<p><strong>&#10133; Nuovo periodo</strong> archivia il periodo corrente (con un riepilogo: fatturato, costi fissi e variabili, BEP, risultato) e riparte da zero. Il pulsante <strong>&#128218; Storico</strong> mostra i periodi archiviati: puoi <strong>Riapri</strong> uno vecchio (il periodo corrente viene archiviato a sua volta) oppure eliminarlo con &times;.</p>'
+      +'<div class="gtip">Costi di gestione e storico sono inclusi nel backup (Esporta/Importa) e nella sincronizzazione cloud. I backup fatti prima di questo aggiornamento non li contengono.</div>'
       +'</div></details>';
 
     // Fornitori
@@ -4266,7 +4377,8 @@ try{_ghGistId=localStorage.getItem('rc_gh_gist_id')||'';}catch(e){}
 
 var _SYNC_KEYS=['rc_magazzino4','rc_mag_ver','rc_fornitori','rc_ordini',
   'rc_menu_prev','rc_iban','rc_intestatario','rc_piatti','rc_semilavorati',
-  'rc_produzioni','rc_ricette','rc_me_periodo','rc_pv','rc_dismissed'];
+  'rc_produzioni','rc_ricette','rc_me_periodo','rc_pv','rc_dismissed',
+  'rc_gestione','rc_gestione_storico'];
 
 function _setSyncUI(state){
   var btn=document.getElementById('sync-btn');
