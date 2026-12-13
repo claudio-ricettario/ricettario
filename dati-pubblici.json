@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportDate": "27/11/2026",
+  "exportDate": "13/12/2026",
   "coperto": 2.5,
   "menuData": [
     {
@@ -131,6 +131,24 @@
       "tracce": []
     },
     {
+      "nome": "Brasato di Manzo",
+      "descrizione": "Con Valpolicella",
+      "notaCliente": "",
+      "tags": [
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Secondi piatti",
+      "prezzoVendita": 12.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Anidride solforosa e solfiti",
+        "Sedano"
+      ],
+      "tracce": []
+    },
+    {
       "nome": "Caffè Moka",
       "descrizione": "Con selezione ILLY",
       "notaCliente": "",
@@ -201,6 +219,29 @@
       ]
     },
     {
+      "nome": "Canederli di Monte Veronese al burro fuso",
+      "descrizione": "Tipico in sudtirol ma con i nostri formaggi locali",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Più venduto",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 10.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Latte e lattosio",
+        "Uova"
+      ],
+      "tracce": [
+        "Soia"
+      ]
+    },
+    {
       "nome": "Cappucci rossi stufati",
       "descrizione": "Con Cappucci Rossi del trentino",
       "notaCliente": "",
@@ -237,6 +278,30 @@
         "Uova"
       ],
       "tracce": [
+        "Senape"
+      ]
+    },
+    {
+      "nome": "CheeseCake cotta",
+      "descrizione": "Con ricotta della Lessinia",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Novità",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 4.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Latte e lattosio",
+        "Uova"
+      ],
+      "tracce": [
+        "Soia",
         "Senape"
       ]
     },
@@ -308,6 +373,24 @@
       "tracce": []
     },
     {
+      "nome": "Crema di Zucca",
+      "descrizione": "",
+      "notaCliente": "",
+      "tags": [
+        "Vegano",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 7.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Sedano"
+      ],
+      "tracce": []
+    },
+    {
       "nome": "Crostata al grano saraceno",
       "descrizione": "Con mirtilli rossi di montagna",
       "notaCliente": "Senza Glutine, Senza Lattosio",
@@ -364,6 +447,24 @@
       "tracce": []
     },
     {
+      "nome": "Fagioli all'uccelletta",
+      "descrizione": "Con Borlotti di Lamon",
+      "notaCliente": "",
+      "tags": [
+        "Vegano"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Contorni",
+      "prezzoVendita": 3.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [],
+      "tracce": [
+        "Glutine",
+        "Soia"
+      ]
+    },
+    {
       "nome": "Fanta in Lattina",
       "descrizione": "",
       "notaCliente": "",
@@ -395,6 +496,30 @@
       ],
       "tracce": [
         "Soia"
+      ]
+    },
+    {
+      "nome": "Gnocchi di patate al Ragu'",
+      "descrizione": "Gnocchi di patate fatti in casa con il nostro ragù con carne allevata in Lessinia",
+      "notaCliente": "",
+      "tags": [
+        "Novità",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 8.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Anidride solforosa e solfiti",
+        "Uova",
+        "Glutine",
+        "Sedano"
+      ],
+      "tracce": [
+        "Soia",
+        "Latte e lattosio"
       ]
     },
     {
@@ -460,6 +585,29 @@
       "tracce": []
     },
     {
+      "nome": "Lasagne al Ragù",
+      "descrizione": "lasagnetta con la ricetta della nonna",
+      "notaCliente": "",
+      "tags": [
+        "Più venduto"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 9.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Sedano",
+        "Anidride solforosa e solfiti",
+        "Latte e lattosio",
+        "Glutine",
+        "Uova"
+      ],
+      "tracce": [
+        "Soia"
+      ]
+    },
+    {
       "nome": "Le Polpette di Carne",
       "descrizione": "Con carni della lessinia e sugo al pomodoro",
       "notaCliente": "",
@@ -500,6 +648,68 @@
       "tracce": []
     },
     {
+      "nome": "Maccheroni al ragù di cortile",
+      "descrizione": "Con la ricetta della nonna",
+      "notaCliente": "",
+      "tags": [],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 10.4,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Uova",
+        "Frutta a guscio",
+        "Sedano",
+        "Anidride solforosa e solfiti"
+      ],
+      "tracce": []
+    },
+    {
+      "nome": "MilleFoglie al piatto",
+      "descrizione": "Ottima in ogni stagione",
+      "notaCliente": "",
+      "tags": [
+        "Consigliato",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 6,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Latte e lattosio",
+        "Uova",
+        "Frutta a guscio"
+      ],
+      "tracce": [
+        "Soia"
+      ]
+    },
+    {
+      "nome": "Millefoglie di patate",
+      "descrizione": "Con patate della truffa",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Contorni",
+      "prezzoVendita": 4.4,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Latte e lattosio",
+        "Glutine",
+        "Senape"
+      ],
+      "tracce": []
+    },
+    {
       "nome": "Minestra di orzo",
       "descrizione": "Per scelta non mettiamo carne",
       "notaCliente": "",
@@ -528,10 +738,9 @@
       "notaCliente": "",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Secondi piatti",
       "prezzoVendita": 12.9,
       "tipoBeverage": false,
@@ -539,6 +748,24 @@
       "allergeni": [
         "Sedano",
         "Anidride solforosa e solfiti"
+      ],
+      "tracce": []
+    },
+    {
+      "nome": "Panna Cotta Vegana",
+      "descrizione": "Con caramello salato",
+      "notaCliente": "Senza Glutine, Senza Lattosio",
+      "tags": [
+        "Vegano",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 5.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Soia"
       ],
       "tracce": []
     },
@@ -555,6 +782,24 @@
       "tipoBeverage": false,
       "surgelato": false,
       "allergeni": [],
+      "tracce": []
+    },
+    {
+      "nome": "Peperonata",
+      "descrizione": "Con peperoni misti",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Vegano"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Contorni",
+      "prezzoVendita": 3.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Anidride solforosa e solfiti"
+      ],
       "tracce": []
     },
     {
@@ -669,10 +914,9 @@
       "notaCliente": "Minimo per 2 persone",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Primi piatti",
       "prezzoVendita": 10.9,
       "tipoBeverage": false,
@@ -704,15 +948,37 @@
       "tracce": []
     },
     {
+      "nome": "Sbrisolona",
+      "descrizione": "Provala con la nostra grappa Morbida +2€",
+      "notaCliente": "",
+      "tags": [
+        "Novità",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 4.4,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Latte e lattosio",
+        "Uova",
+        "Frutta a guscio"
+      ],
+      "tracce": [
+        "Soia"
+      ]
+    },
+    {
       "nome": "Semifreddo al Pino Mugo",
       "descrizione": "Con la nostra grappa",
       "notaCliente": "\"contiene alcool residuo\"",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Dolci",
       "prezzoVendita": 7.9,
       "tipoBeverage": false,
@@ -796,6 +1062,103 @@
       ]
     },
     {
+      "nome": "Spezzatino di Cervo",
+      "descrizione": "Solo poche porzioni",
+      "notaCliente": "",
+      "tags": [
+        "Consigliato",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Secondi piatti",
+      "prezzoVendita": 13.9,
+      "tipoBeverage": false,
+      "surgelato": true,
+      "allergeni": [
+        "Anidride solforosa e solfiti",
+        "Sedano"
+      ],
+      "tracce": []
+    },
+    {
+      "nome": "Stinco al forno a metà",
+      "descrizione": "Cotto delicatamente, da maiale Italiano",
+      "notaCliente": "",
+      "tags": [
+        "Consigliato",
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Secondi piatti",
+      "prezzoVendita": 12.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [],
+      "tracce": []
+    },
+    {
+      "nome": "Strudel di Mele con crema alla vaniglia",
+      "descrizione": "Con Mele del trentino",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Consigliato"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 6.4,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Glutine",
+        "Latte e lattosio",
+        "Arachidi",
+        "Frutta a guscio",
+        "Anidride solforosa e solfiti",
+        "Soia",
+        "Uova"
+      ],
+      "tracce": []
+    },
+    {
+      "nome": "Tagliata di Manzo",
+      "descrizione": "Con Picanha di manzo allevato in lessinia",
+      "notaCliente": "",
+      "tags": [
+        "Del territorio"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Secondi piatti",
+      "prezzoVendita": 0,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [],
+      "tracce": []
+    },
+    {
+      "nome": "Tagliatelle al Ragù di cervo",
+      "descrizione": "Con tagliatelle Barilla e cervo locale",
+      "notaCliente": "",
+      "tags": [
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Primi piatti",
+      "prezzoVendita": 12.9,
+      "tipoBeverage": false,
+      "surgelato": true,
+      "allergeni": [
+        "Anidride solforosa e solfiti",
+        "Sedano",
+        "Glutine",
+        "Uova"
+      ],
+      "tracce": [
+        "Soia",
+        "Senape"
+      ]
+    },
+    {
       "nome": "Tiramisù della Malga",
       "descrizione": "Con prodotti del territorio",
       "notaCliente": "",
@@ -835,6 +1198,54 @@
       "tracce": [
         "Soia"
       ]
+    },
+    {
+      "nome": "Tortino al Cioccolato",
+      "descrizione": "Con Panna Montata",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Consigliato",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 5.9,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Soia",
+        "Latte e lattosio",
+        "Uova",
+        "Glutine"
+      ],
+      "tracce": [
+        "Frutta a guscio"
+      ]
+    },
+    {
+      "nome": "Tortino al Pistacchio",
+      "descrizione": "Con Panna Montata",
+      "notaCliente": "",
+      "tags": [
+        "Vegetariano",
+        "Più venduto",
+        "Consigliato",
+        "Novità"
+      ],
+      "pochePorzioni": false,
+      "categoria": "Dolci",
+      "prezzoVendita": 7.4,
+      "tipoBeverage": false,
+      "surgelato": false,
+      "allergeni": [
+        "Uova",
+        "Soia",
+        "Latte e lattosio",
+        "Frutta a guscio",
+        "Glutine"
+      ],
+      "tracce": []
     },
     {
       "nome": "Trento Doc",
@@ -11470,7 +11881,7 @@
       "resaQta": 3000,
       "resaUm": "g",
       "tempo": "",
-      "procedimento": "Mescola a mano in una ciotola capiente farina, farina di mais fioretto, zucchero, mandorle tritate grossolanamente, scorza di limone grattugiata e un pizzico di sale. Aggiungi il burro freddo a pezzetti e lavora velocemente con le dita sfregando gli ingredienti tra i palmi fino a ottenere un composto sabbioso e granuloso — non impastare, deve rimanere briciole irregolari. Aggiungi i tuorli e la vaniglia e amalgama ancora brevemente senza compattare. Versa il composto in una teglia imburrata premendo leggermente in modo non uniforme, lasciando la superficie rustica e irregolare. Cuoci in forno a 170°C per 30-35 minuti fino a doratura uniforme. Lascia raffreddare completamente prima di rompere a pezzi a mano.",
+      "procedimento": "Mescola a mano in una ciotola capiente farina, farina di mais fioretto, zucchero, mandorle tritate grossolanamente, scorza di limone grattugiata e un pizzico di sale. Aggiungi il burro freddo a pezzetti e lavora velocemente con le dita sfregando gli ingredienti tra i palmi fino a ottenere un composto sabbioso e granuloso — non impastare, deve rimanere briciole irregolari. Aggiungi  la vaniglia e amalgama ancora brevemente senza compattare. Versa il composto in una teglia imburrata premendo leggermente in modo non uniforme, lasciando la superficie rustica e irregolare. Cuoci in forno a 170°C per 30-35 minuti fino a doratura uniforme. Lascia raffreddare completamente prima di rompere a pezzi a mano.",
       "coefficiente": 2,
       "shelfLifeFrigo": 3,
       "shelfLifeSottovuoto": 7,
@@ -11536,15 +11947,6 @@
           "codiceMp": "MP-095",
           "nome": "Burro da Kg",
           "qtaBase": 680,
-          "unit": "g",
-          "conv": 0.001
-        },
-        {
-          "tipo": "mp",
-          "magIdx": 79,
-          "codiceMp": "MP-059",
-          "nome": "Uova Pastorizzate",
-          "qtaBase": 100,
           "unit": "g",
           "conv": 0.001
         },
@@ -12801,7 +13203,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2.5,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -12830,7 +13232,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2.5,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -12861,7 +13263,7 @@
       "sottocategoria": "Rossi",
       "pax": 1,
       "prezzoVendita": 8,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -12959,7 +13361,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 3.5,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -12988,7 +13390,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 6,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13017,7 +13419,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 3.5,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13046,7 +13448,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 6,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13078,7 +13480,7 @@
       "pax": 4,
       "prezzoVendita": 12.9,
       "coefficiente": 3,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13108,7 +13510,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 1.2,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13155,7 +13557,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13254,7 +13656,7 @@
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 10.9,
-      "coefficiente": 4,
+      "coefficiente": 3,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -13306,8 +13708,8 @@
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 10.9,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13452,7 +13854,7 @@
       "pax": 8,
       "prezzoVendita": 4.9,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13485,7 +13887,7 @@
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 3,
-      "coefficiente": 1,
+      "coefficiente": 0.5,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13525,7 +13927,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2.5,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13556,7 +13958,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 9.9,
-      "coefficiente": 4,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -13632,8 +14034,8 @@
       "sottocategoria": "",
       "pax": 10,
       "prezzoVendita": 7.9,
-      "coefficiente": 2,
-      "nelMenu": false,
+      "coefficiente": 1,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13718,7 +14120,7 @@
       "sottocategoria": "Bianchi",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13749,7 +14151,7 @@
       "sottocategoria": "Bolle",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13781,7 +14183,7 @@
       "pax": 10,
       "prezzoVendita": 3.9,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13811,7 +14213,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2.5,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13842,7 +14244,7 @@
       "sottocategoria": "",
       "pax": 10,
       "prezzoVendita": 8.9,
-      "coefficiente": 4,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -13893,8 +14295,8 @@
       "sottocategoria": "",
       "pax": 10,
       "prezzoVendita": 8.9,
-      "coefficiente": 6,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13966,7 +14368,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 3,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -13997,7 +14399,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 2,
-      "coefficiente": 1,
+      "coefficiente": 0.1,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -14061,8 +14463,8 @@
       "sottocategoria": "",
       "pax": 18,
       "prezzoVendita": 9.9,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14132,7 +14534,7 @@
       "sottocategoria": "",
       "pax": 5,
       "prezzoVendita": 8.9,
-      "coefficiente": 3,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -14174,7 +14576,7 @@
       "sottocategoria": "Bianchi",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -14202,8 +14604,8 @@
       "sottocategoria": "",
       "pax": 8,
       "prezzoVendita": 10.4,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14244,8 +14646,8 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 6,
-      "coefficiente": 3,
-      "nelMenu": false,
+      "coefficiente": 2,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14306,7 +14708,7 @@
       "pax": 4,
       "prezzoVendita": 4.4,
       "coefficiente": 3,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14337,7 +14739,7 @@
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 7.9,
-      "coefficiente": 3,
+      "coefficiente": 1,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -14436,16 +14838,15 @@
       "notaCliente": "",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Secondi piatti",
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 12.9,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [],
@@ -14476,8 +14877,8 @@
       "sottocategoria": "",
       "pax": 6,
       "prezzoVendita": 5.9,
-      "coefficiente": 2,
-      "nelMenu": false,
+      "coefficiente": 1,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14599,7 +15000,7 @@
       "pax": 10,
       "prezzoVendita": 3.9,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14761,7 +15162,7 @@
       "sottocategoria": "Bolle",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -14792,7 +15193,7 @@
       "sottocategoria": "Dolci",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -14823,7 +15224,7 @@
       "sottocategoria": "Rossi",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -14848,16 +15249,15 @@
       "notaCliente": "Minimo per 2 persone",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Primi piatti",
       "sottocategoria": "",
       "pax": 10,
       "prezzoVendita": 10.9,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15030,8 +15430,8 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 4.4,
-      "coefficiente": 3,
-      "nelMenu": false,
+      "coefficiente": 2,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [],
@@ -15056,16 +15456,15 @@
       "notaCliente": "\"contiene alcool residuo\"",
       "tags": [
         "Novità",
-        "Del territorio",
-        "Fuori menù"
+        "Del territorio"
       ],
-      "pochePorzioni": true,
+      "pochePorzioni": false,
       "categoria": "Dolci",
       "sottocategoria": "",
       "pax": 2,
       "prezzoVendita": 7.9,
-      "coefficiente": 3,
-      "nelMenu": false,
+      "coefficiente": 2,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15116,7 +15515,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 5.9,
-      "coefficiente": 3,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -15159,7 +15558,7 @@
       "sottocategoria": "Bianchi",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15234,7 +15633,7 @@
       "pax": 10,
       "prezzoVendita": 13.9,
       "coefficiente": 3,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15267,8 +15666,8 @@
       "sottocategoria": "",
       "pax": 4,
       "prezzoVendita": 12.9,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 2,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15302,7 +15701,7 @@
       "pax": 5,
       "prezzoVendita": 6.4,
       "coefficiente": 3,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15344,8 +15743,8 @@
       "sottocategoria": "",
       "pax": 5,
       "prezzoVendita": 0,
-      "coefficiente": 4,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15387,8 +15786,8 @@
       "sottocategoria": "",
       "pax": 10,
       "prezzoVendita": 12.9,
-      "coefficiente": 2,
-      "nelMenu": false,
+      "coefficiente": 3,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15485,7 +15884,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 4.9,
-      "coefficiente": 3,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -15521,7 +15920,7 @@
       "pax": 4,
       "prezzoVendita": 5.9,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15566,7 +15965,7 @@
       "pax": 4,
       "prezzoVendita": 7.4,
       "coefficiente": 2,
-      "nelMenu": false,
+      "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15607,7 +16006,7 @@
       "sottocategoria": "Bolle",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15639,7 +16038,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 8.4,
-      "coefficiente": 3,
+      "coefficiente": 2,
       "nelMenu": true,
       "tipoBeverage": false,
       "foto": "",
@@ -15729,7 +16128,7 @@
       "sottocategoria": "Rossi",
       "pax": 1,
       "prezzoVendita": 30,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15760,7 +16159,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 13,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15791,7 +16190,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 13,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15822,7 +16221,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 7.5,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15851,7 +16250,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 4,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15882,7 +16281,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 4,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
@@ -15913,7 +16312,7 @@
       "sottocategoria": "",
       "pax": 1,
       "prezzoVendita": 7.5,
-      "coefficiente": 1,
+      "coefficiente": 0.2,
       "nelMenu": true,
       "tipoBeverage": true,
       "foto": "",
