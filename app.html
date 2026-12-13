@@ -3381,11 +3381,14 @@ function _raccogliDatiGestione(){
     var nome=inputs[0].value.trim();var importo=parseFloat(inputs[1].value)||0;
     if(nome||importo>0)costiVariabili.push({nome:nome,importo:importo});
   });
+  /* parte dalle vendite già salvate (comprese quelle di piatti non attivi, inserite dal Menu Engineering) */
   var vendite={};
+  try{var _old=JSON.parse(localStorage.getItem('rc_gestione')||'{}').vendite;if(_old&&typeof _old==='object')vendite=_old;}catch(e){}
   document.querySelectorAll('#gest-piatti-tbody input[data-idx]').forEach(function(inp){
     var idx=parseInt(inp.dataset.idx);
     var porz=parseFloat(inp.value)||0;
-    if(porz>0&&piatti[idx])vendite[piatti[idx].nome]=porz;
+    if(!piatti[idx])return;
+    if(porz>0)vendite[piatti[idx].nome]=porz;else delete vendite[piatti[idx].nome];
   });
   /* coefficienti rivisti dalla tabella: si salvano nel piatto */
   var _coeffChanged=false;
@@ -4175,7 +4178,7 @@ function renderGuida(){
       +'<h4>Come funziona</h4>'
       +'<ol>'
       +'<li>Apri Menu Engineering e inserisci il <strong>periodo di riferimento</strong> (es. "Luglio 2026").</li>'
-      +'<li>Nella tabella, inserisci le <strong>porzioni vendute</strong> per ogni piatto (ricavale dal tuo gestionale di cassa).</li>'
+      +'<li>Nella tabella, inserisci le <strong>porzioni vendute</strong> per ogni piatto (ricavale dal tuo gestionale di cassa). Sono le <strong>stesse porzioni dei Costi di gestione</strong>: le scrivi una volta sola e compaiono in entrambe le sezioni.</li>'
       +'<li>Il grafico e la classificazione si aggiornano automaticamente.</li>'
       +'<li>Usa il <strong>selettore per categoria</strong> (Tutte / Antipasti / Primi…) per analizzare ogni sezione separatamente — le medie vengono ricalcolate all&#39;interno della categoria selezionata.</li>'
       +'</ol>'
@@ -4191,7 +4194,8 @@ function renderGuida(){
       +'<li>Le medie (margine e popolarità) sono calcolate <strong>solo sui piatti con almeno 1 porzione venduta</strong> — i piatti a zero non distorcono le soglie.</li>'
       +'<li>La scala del grafico si adatta automaticamente ai valori presenti.</li>'
       +'<li>I piatti senza vendite appaiono in tabella con classe <strong>N/D</strong> (grigio) e non compaiono nel grafico.</li>'
-      +'<li>Il margine usato è il <strong>margine di contribuzione</strong> (prezzo vendita − food cost), non il margine netto.</li>'
+      +'<li>Il margine usato per la classificazione è il <strong>margine di contribuzione</strong> (prezzo netto IVA − food cost primario): i costi fissi ci sono comunque, quindi non decidono se un piatto va tenuto. Prezzo e food cost sono sempre al netto IVA, qualunque sia l\'interruttore IVA.</li>'
+      +'<li>Se hai compilato i Costi di gestione compare la colonna <strong>Dopo fissi</strong>: il margine dopo la quota di costi fissi del piatto (verde/ambra/rosso). È solo informativa e non cambia la classe: un piatto Star con margine negativo dopo i fissi non copre l\'impegno richiesto.</li>'
       +'</ul>'
       +'<div class="gtip">Clicca <strong>&#128438; Stampa PDF</strong> per esportare matrice e tabella con il periodo di riferimento indicato.</div>'
       +'</div></details>';
@@ -5166,12 +5170,37 @@ try{_mePeriodo=localStorage.getItem('rc_me_periodo')||'';}catch(e){}
 function _meSavePeriodo(v){_mePeriodo=v;try{localStorage.setItem('rc_me_periodo',v);}catch(e){}}
 function _meSetCat(cat){_meCat=cat;renderMenuEngineering();}
 
+/* le porzioni vendute sono UNA sola: quelle dei Costi di gestione (rc_gestione.vendite) */
+function _meGestione(){
+  try{var g=JSON.parse(localStorage.getItem('rc_gestione')||'{}');return (g&&typeof g==='object')?g:{};}catch(e){return {};}
+}
+function _meSalvaGestione(g){
+  try{localStorage.setItem('rc_gestione',JSON.stringify(g));}catch(e){}
+  if(typeof scheduleSyncToGist==='function')scheduleSyncToGist();
+}
+/* una tantum: porzioni inserite in passato nel Menu Engineering -> Costi di gestione */
+function _meMigraPorzioni(){
+  var g=_meGestione(),changed=false,piattiChanged=false;
+  g.vendite=g.vendite||{};
+  piatti.forEach(function(p){
+    var old=parseInt(p.porzioniVendute)||0;
+    if(old>0){
+      if(g.vendite[p.nome]===undefined){g.vendite[p.nome]=old;changed=true;}
+      p.porzioniVendute=0;piattiChanged=true;
+    }
+  });
+  if(changed)_meSalvaGestione(g);
+  if(piattiChanged)savePiatti();
+}
 function meSavePorzioni(idx,val){
-  if(piatti[idx]){
-    piatti[idx].porzioniVendute=parseInt(val)||0;
-    savePiatti();
-    renderMenuEngineering();
-  }
+  var p=piatti[idx];
+  if(!p)return;
+  var g=_meGestione();
+  g.vendite=g.vendite||{};
+  var n=parseFloat(val)||0;
+  if(n>0)g.vendite[p.nome]=n;else delete g.vendite[p.nome];
+  _meSalvaGestione(g);
+  renderMenuEngineering();
 }
 
 function toggleMenuEngineering(){
@@ -5195,12 +5224,22 @@ function renderMenuEngineering(){
   var overlay=document.getElementById('me-overlay');
   if(!cont||!overlay||overlay.style.display==='none')return;
 
+  _meMigraPorzioni();
+  var _g=_meGestione();
+  var _vend=_g.vendite||{};
+  var _totFissi=(_g.costiFissi||[]).reduce(function(s,v){return s+(parseFloat(v.importo)||0);},0);
+  var _totUP=piatti.reduce(function(s,p){return s+(parseFloat(_vend[p.nome])||0)*(p.coefficiente||1);},0);
+  var _cpu=(_totFissi>0&&_totUP>0)?_totFissi/_totUP:0;   /* costo fisso per unità ponderata */
+  var hasFissi=_cpu>0;
+  /* tutto al netto IVA: prezzo/1,10 e food cost netto, indipendenti dal toggle IVA */
   var items=piatti.map(function(p,i){
-    var fc=calcolaFoodCostPiatto(p);
-    var pv=parseFloat(p.prezzoVendita)||0;
-    var margine=pv>0?pv-fc:null;
-    var pop=parseInt(p.porzioniVendute)||0;
-    return {idx:i,nome:p.nome,cat:p.categoria||'',pv:pv,fc:fc,margine:margine,pop:pop};
+    var fc=_mpNettoPorzione(p);
+    var pvLordo=parseFloat(p.prezzoVendita)||0;
+    var pv=pvLordo/1.10;
+    var margine=pvLordo>0?pv-fc:null;
+    var pop=parseFloat(_vend[p.nome])||0;
+    var mgF=(hasFissi&&pvLordo>0)?(pv-fc-_cpu*(p.coefficiente||1)):null;
+    return {idx:i,nome:p.nome,cat:p.categoria||'',pv:pv,fc:fc,margine:margine,pop:pop,mgF:mgF};
   }).filter(function(it){return it.pv>0&&it.margine!==null;});
 
   if(!items.length){
@@ -5285,6 +5324,15 @@ function renderMenuEngineering(){
   var rows=items.slice().sort(function(a,b){return order[a.classe]-order[b.classe];}).map(function(it){
     var ci=CI[it.classe];
     var fcPct=it.pv>0?(it.fc/it.pv*100).toFixed(1)+'%':'-';
+    var mgFcell='';
+    if(hasFissi){
+      if(it.mgF===null){mgFcell='<td style="padding:6px 8px;text-align:right;color:#bbb;">-</td>';}
+      else{
+        var mfp=it.pv>0?it.mgF/it.pv*100:0;
+        var mfc=mfp>=15?'#2d7d46':mfp>=5?'#b45309':'#c0392b';
+        mgFcell='<td style="padding:6px 8px;text-align:right;font-weight:600;color:'+mfc+';">€ '+it.mgF.toFixed(2)+'</td>';
+      }
+    }
     return '<tr style="border-bottom:1px solid #f0ede6;">'
       +'<td style="padding:6px 8px;font-weight:500;">'+it.nome+'</td>'
       +'<td style="padding:6px 8px;color:#888;font-size:11px;">'+it.cat+'</td>'
@@ -5292,13 +5340,14 @@ function renderMenuEngineering(){
       +'<td style="padding:6px 8px;text-align:right;">€ '+it.pv.toFixed(2)+'</td>'
       +'<td style="padding:6px 8px;text-align:right;color:#888;">€ '+it.fc.toFixed(2)+'</td>'
       +'<td style="padding:6px 8px;text-align:right;font-weight:600;">€ '+it.margine.toFixed(2)+'</td>'
+      +mgFcell
       +'<td style="padding:6px 8px;text-align:right;color:#888;">'+fcPct+'</td>'
       +'<td style="padding:6px 8px;text-align:center;"><span style="background:'+ci.bg+';color:'+ci.color+';font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;">'+ci.emoji+' '+ci.label+'</span></td>'
       +'</tr>';
   }).join('');
 
   /* salva svg e rows per la stampa */
-  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,periodo:_mePeriodo};
+  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,periodo:_mePeriodo||(_g.periodo||''),hasFissi:hasFissi};
 
   /* build category selector — only cats present in items (pre-filter) */
   var allItems2=piatti.map(function(p,i){
@@ -5316,7 +5365,7 @@ function renderMenuEngineering(){
   cont.innerHTML=
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">'
     +'<span style="font-size:13px;font-weight:600;color:#3d2b1f;">&#128202; Menu Engineering</span>'
-    +'<input type="text" placeholder="Periodo es. Luglio 2026" value="'+_mePeriodo+'" oninput="_meSavePeriodo(this.value);if(window._mePrintData)window._mePrintData.periodo=this.value;" style="font-size:12px;padding:5px 10px;border:1px solid #d0cec8;border-radius:8px;"/>'
+    +'<input type="text" placeholder="Periodo es. Luglio 2026" value="'+(_mePeriodo||_g.periodo||'')+'" oninput="_meSavePeriodo(this.value);if(window._mePrintData)window._mePrintData.periodo=this.value;" style="font-size:12px;padding:5px 10px;border:1px solid #d0cec8;border-radius:8px;"/>'
     +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128438; Stampa PDF</button>'
     +'<span style="margin-left:auto;font-size:11px;color:#888;">Media margine: <strong>€ '+avgMargine.toFixed(2)+'</strong> &nbsp;|&nbsp; Media popolarità: <strong>'+Math.round(avgPop)+' pz</strong></span>'
     +'</div>'
@@ -5328,9 +5377,10 @@ function renderMenuEngineering(){
     +'<th style="padding:7px 8px;text-align:left;font-weight:600;">Piatto</th>'
     +'<th style="padding:7px 8px;text-align:left;font-weight:600;">Cat.</th>'
     +'<th style="padding:7px 8px;text-align:center;font-weight:600;">Porzioni vendute</th>'
-    +'<th style="padding:7px 8px;text-align:right;font-weight:600;">Prezzo</th>'
+    +'<th style="padding:7px 8px;text-align:right;font-weight:600;" title="Prezzo di vendita al netto IVA">Prezzo netto</th>'
     +'<th style="padding:7px 8px;text-align:right;font-weight:600;">FC</th>'
-    +'<th style="padding:7px 8px;text-align:right;font-weight:600;">Margine</th>'
+    +'<th style="padding:7px 8px;text-align:right;font-weight:600;" title="Prezzo netto − materie prime: decide la classe">Margine</th>'
+    +(hasFissi?'<th style="padding:7px 8px;text-align:right;font-weight:600;" title="Margine dopo la quota di costi fissi (Costi di gestione). Solo informativo, non incide sulla classe">Dopo fissi</th>':'')
     +'<th style="padding:7px 8px;text-align:right;font-weight:600;">FC%</th>'
     +'<th style="padding:7px 8px;text-align:center;font-weight:600;">Classe</th>'
     +'</tr></thead>'
@@ -5350,7 +5400,7 @@ function stampaME(){
   var periodo=d.periodo||'';
   var oggi=new Date().toLocaleDateString('it-IT');
   /* tabella PDF: sostituisce input con testo statico */
-  var rowsPDF=d.rows.replace(/<input[^>]*value="(\d+)"[^>]*>/g,function(m,v){
+  var rowsPDF=d.rows.replace(/<input[^>]*value="([\d.]+)"[^>]*>/g,function(m,v){
     return '<span>'+v+'</span>';
   });
   var html='<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"/>'
@@ -5372,8 +5422,8 @@ function stampaME(){
     +d.svg
     +'<table><thead><tr>'
     +'<th>Piatto</th><th>Cat.</th><th style="text-align:center;">Porzioni</th>'
-    +'<th style="text-align:right;">Prezzo</th><th style="text-align:right;">FC</th>'
-    +'<th style="text-align:right;">Margine</th><th style="text-align:right;">FC%</th>'
+    +'<th style="text-align:right;">Prezzo netto</th><th style="text-align:right;">FC</th>'
+    +'<th style="text-align:right;">Margine</th>'+(d.hasFissi?'<th style="text-align:right;">Dopo fissi</th>':'')+'<th style="text-align:right;">FC%</th>'
     +'<th style="text-align:center;">Classe</th>'
     +'</tr></thead><tbody>'+rowsPDF+'</tbody></table>'
     +'<div class="legend">⭐ <strong>Star</strong>: alta popolarità + alto margine &nbsp;|&nbsp; '
