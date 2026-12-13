@@ -639,8 +639,8 @@ textarea{resize:vertical;min-height:60px;}
           <input type="number" id="np-pv" placeholder="0.00" min="0" step="0.50" style="width:100%;text-align:left;"/>
         </div>
         <div>
-          <label>Coefficiente complessità (1-10) <span id="np-coeff-hint" style="font-size:11px;color:#aaa;font-weight:400;"></span></label>
-          <input type="number" id="np-coeff" value="1" min="1" max="10" step="1" style="width:100%;text-align:left;" title="1 = semplice, 10 = alta complessità tecnica/tempo uomo"/>
+          <label>Coefficiente complessità (0,1-10) <span id="np-coeff-hint" style="font-size:11px;color:#aaa;font-weight:400;"></span></label>
+          <input type="number" id="np-coeff" value="1" min="0.1" max="10" step="0.1" style="width:100%;text-align:left;" title="0,1 = bibita/caffè, 1 = semplice, 10 = alta complessità tecnica/tempo uomo"/>
         </div>
         <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f0ede8;margin-top:4px;">
           <input type="checkbox" id="np-bev" style="width:16px;height:16px;cursor:pointer;accent-color:#7c3aed;"/>
@@ -3156,6 +3156,12 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo,totNetMP){
 
 /* righe "porzioni vendute" raggruppate per categoria (collassabili) */
 var _GEST_CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+/* coefficiente di complessità: decimale da 0,1 a 10 (una cifra decimale) */
+function _parseCoeff(v){
+  var n=parseFloat(String(v).replace(',','.'));
+  if(!(n>0))return 1;
+  return Math.min(10,Math.max(0.1,Math.round(n*10)/10));
+}
 /* costo materie prime NETTO per porzione (indipendente dal toggle IVA) */
 function _mpNettoPorzione(p){
   var sv=ivaOn;ivaOn=false;
@@ -3182,7 +3188,7 @@ function _gestPiattiRowsHtml(gVendite){
       var pvN=(p.prezzoVendita||0)/1.10, mpN=_mpNettoPorzione(p);
       h+='<tr class="gest-cat-row gest-cat-'+ci+'" style="display:none;">'
         +'<td style="padding:5px 6px 5px 20px;">'+p.nome+'</td>'
-        +'<td style="text-align:center;padding:5px 6px;"><input type="number" min="1" max="10" step="1" value="'+coeff+'" id="gest-coeff-'+i+'" data-cidx="'+i+'" oninput="gestioneUpdateUnitePond()" style="width:48px;text-align:center;border:1px solid #d0cec8;border-radius:4px;padding:3px 4px;font-size:13px;"></td>'
+        +'<td style="text-align:center;padding:5px 6px;"><input type="number" min="0.1" max="10" step="0.1" value="'+coeff+'" id="gest-coeff-'+i+'" data-cidx="'+i+'" oninput="gestioneUpdateUnitePond()" style="width:58px;text-align:center;border:1px solid #d0cec8;border-radius:4px;padding:3px 4px;font-size:13px;"></td>'
         +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="'+porz+'" data-idx="'+i+'" data-cat="'+ci+'" data-pvn="'+pvN.toFixed(4)+'" data-mp="'+mpN.toFixed(4)+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
         +'<td style="text-align:right;padding:5px 6px;" id="gest-up-'+i+'">'+(parseFloat(porz)*coeff).toFixed(1)+'</td>'
         +'<td style="text-align:right;padding:5px 6px;font-weight:600;" id="gest-mg-'+i+'">-</td>'
@@ -3309,8 +3315,8 @@ function gestioneUpdateUnitePond(){
   });
   function _coeffRiga(idx){
     var ci=document.getElementById('gest-coeff-'+idx);
-    var v=ci?parseInt(ci.value):NaN;
-    return (v>=1&&v<=10)?v:((piatti[idx]&&piatti[idx].coefficiente)||1);
+    var v=ci?parseFloat(String(ci.value).replace(',','.')):NaN;
+    return (v>=0.1&&v<=10)?v:((piatti[idx]&&piatti[idx].coefficiente)||1);
   }
   document.querySelectorAll('#gest-piatti-tbody input[data-idx]').forEach(function(inp){
     var idx=parseInt(inp.dataset.idx);
@@ -3370,8 +3376,8 @@ function _raccogliDatiGestione(){
   var _coeffChanged=false;
   document.querySelectorAll('#gest-piatti-tbody input[data-cidx]').forEach(function(ci){
     var idx=parseInt(ci.dataset.cidx);
-    var v=parseInt(ci.value);
-    if(piatti[idx]&&v>=1&&v<=10&&piatti[idx].coefficiente!==v){piatti[idx].coefficiente=v;_coeffChanged=true;}
+    var v=_parseCoeff(ci.value);
+    if(piatti[idx]&&piatti[idx].coefficiente!==v){piatti[idx].coefficiente=v;_coeffChanged=true;}
   });
   if(_coeffChanged)savePiatti();
   localStorage.setItem('rc_gestione',JSON.stringify({
@@ -3863,7 +3869,7 @@ function renderGuida(){
       +'<li>Porzioni: 1.</li>'
       +'<li>Coefficiente: 2&#x2013;4 in base alla complessità di preparazione.</li>'
       +'</ol>'
-      +'<div class="gtip">Il coefficiente per beverage semplici (calice di vino, birra, caffè) è sempre <strong>1</strong>. Usalo &gt;1 solo per drink con preparazione (shaker, infusioni, ecc.).</div>'
+      +'<div class="gtip">Il coefficiente accetta decimali da <strong>0,1 a 10</strong>. Per i beverage semplici usa valori bassi: bibite e acqua <strong>0,1</strong>, caffè, birra e vino a bicchiere <strong>0,3</strong>. Sali (0,5 o più) solo per drink con preparazione (shaker, infusioni, ecc.). Con 1 intero una bibita si porterebbe dietro la stessa quota di costi fissi di un contorno e risulterebbe sempre in perdita.</div>'
       +'</div></details>';
 
     // Food cost
@@ -3900,7 +3906,7 @@ function renderGuida(){
       +'<li>Inserisci l\'etichetta del periodo (es. "Luglio 2026").</li>'
       +'<li>Aggiungi <strong>costi fissi</strong> (affitto, stipendi, ammortamenti…) e <strong>costi variabili</strong> (materie prime, beverage…) con nome e importo IVA inclusa. Il pulsante <strong>&#128203; Carica voci standard</strong> inserisce l\'elenco già pronto (senza duplicare quelle presenti): compili solo gli importi e togli con × quelle che non ti servono. <strong>+ Voce libera</strong> aggiunge una riga a piacere.</li>'
       +'<li>Le porzioni vendute sono raggruppate per categoria: clicca l\'intestazione per aprirla.</li>'
-      +'<li><strong>Revisione dei coefficienti:</strong> in ogni riga il coefficiente (1-10) si modifica direttamente e la colonna <strong>Margine/porz.</strong> (prezzo netto − materie prime − quota costi fissi) si aggiorna subito, in verde/ambra/rosso. I nuovi coefficienti vengono salvati nei piatti quando clicchi Salva.</li>'
+      +'<li><strong>Revisione dei coefficienti:</strong> in ogni riga il coefficiente (0,1-10, anche decimale) si modifica direttamente e la colonna <strong>Margine/porz.</strong> (prezzo netto − materie prime − quota costi fissi) si aggiorna subito, in verde/ambra/rosso. I nuovi coefficienti vengono salvati nei piatti quando clicchi Salva.</li>'
       +'<li>Inserisci lo <strong>scontrino medio</strong> e i <strong>coperti del periodo</strong>.</li>'
       +'<li>Per ogni piatto nel menu, inserisci le <strong>porzioni vendute</strong>.</li>'
       +'<li>Clicca <strong>Salva</strong>.</li>'
@@ -6942,7 +6948,7 @@ function salvaSemilavorato(){
     resaUm:document.getElementById('sm-resa-um').value,
     tempo:document.getElementById('sm-tempo').value||'',
     procedimento:document.getElementById('sm-procedimento').value.trim(),
-    coefficiente:parseInt(document.getElementById('sm-coeff').value)||1,
+    coefficiente:_parseCoeff(document.getElementById('sm-coeff').value),
     shelfLifeFrigo:parseInt(document.getElementById('sm-sl-frigo').value)||3,
     shelfLifeSottovuoto:parseInt(document.getElementById('sm-sl-sottovuoto').value)||7,
     shelfLifeCongelato:parseInt(document.getElementById('sm-sl-congelato').value)||90,
@@ -9961,7 +9967,7 @@ function npSalva(){
     sottocategoria:document.getElementById('np-sottocat').value||'',
     pax:parseInt(document.getElementById('np-pax').value)||4,
     prezzoVendita:parseFloat(document.getElementById('np-pv').value)||0,
-    coefficiente:parseInt(document.getElementById('np-coeff').value)||1,
+    coefficiente:_parseCoeff(document.getElementById('np-coeff').value),
     nelMenu:nuoviTags.indexOf('Fuori menù')>=0?false:((npEditIdx>=0&&piatti[npEditIdx])?piatti[npEditIdx].nelMenu||false:false),
     tipoBeverage:document.getElementById('np-bev')&&document.getElementById('np-bev').checked||false,
     foto:npFotoData||'',
@@ -10280,7 +10286,7 @@ function cambiaPasswordApp(){
         <input type="number" id="sm-tempo" placeholder="es. 45" min="0" style="width:100%;text-align:left;"/>
       </div>
       <div class="form-row"><label>Coefficiente complessità (1-10)</label>
-        <input type="number" id="sm-coeff" value="1" min="1" max="10" step="1" style="width:100%;text-align:left;" title="1 = semplice, 10 = alta complessità tecnica/tempo uomo"/>
+        <input type="number" id="sm-coeff" value="1" min="0.1" max="10" step="0.1" style="width:100%;text-align:left;" title="0,1 = bibita/caffè, 1 = semplice, 10 = alta complessità tecnica/tempo uomo"/>
         <div style="font-size:11px;color:#888;margin-top:4px;line-height:1.5;">
           <span style="color:#2d7d46;font-weight:600;">1-3</span> Semplice &mdash; poca tecnica, pochi componenti, nessuna attrezzatura dedicata<br/>
           <span style="color:#e6a817;font-weight:600;">4-6</span> Medio &mdash; tecnica standard, più lavorazioni, attrezzatura standard<br/>
