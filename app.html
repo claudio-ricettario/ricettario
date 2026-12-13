@@ -828,9 +828,7 @@ textarea{resize:vertical;min-height:60px;}
     </div>
     <div class="card" id="fc-vero-card" style="display:none;">
       <div class="section-label">Food cost vero &mdash; periodo: <span id="fc-vero-periodo" style="font-weight:500;">-</span></div>
-      <div class="metrics" style="margin:12px 0 8px;grid-template-columns:1fr;">
-        <div class="metric"><div class="metric-label">Quota costi fissi per porzione</div><div class="metric-value" id="fc-fisso-pax">-</div></div>
-      </div>
+      <div id="fc-riepilogo" style="margin:12px 0 10px;"></div>
       <div style="font-size:12px;color:#888;padding:0 2px;">Coeff. piatto: <span id="fc-vero-coeff">-</span> &nbsp;&middot;&nbsp; Costo/unit&agrave; pond.: <span id="fc-vero-cupp">-</span></div>
       <div id="fc-composizione" style="margin-top:16px;border-top:1px solid #eeebe4;padding-top:14px;"></div>
     </div>
@@ -3034,10 +3032,12 @@ function renderFoodCost(){
     var badge=pv>0?(ok?'<span class="badge badge-green">Ok</span>':(pv<mn?'<span class="badge badge-red">Sotto target</span>':'<span class="badge badge-green">Sopra target</span>')):'—';
     return '<tr><td>'+b.label+'</td><td class="r">'+b.min+'-'+b.max+'%</td><td class="r">'+eur(mn)+' – '+eur(mx)+'</td><td class="r">'+badge+'</td></tr>';
   }).join('');
-  renderFoodCostVero(p,tot,pax,ricavo);
+  renderFoodCostVero(p,tot,pax,ricavo,totNet);
 }
 
-function renderFoodCostVero(p,totPrimario,pax,ricavo){
+function renderFoodCostVero(p,totPrimario,pax,ricavo,totNetMP){
+  /* tutto il food cost vero ragiona su valori NETTI IVA (non dipende dal toggle IVA) */
+  if(typeof totNetMP==='number'){totPrimario=totNetMP;ricavo=((p.prezzoVendita||0)/1.10)*pax;}
   var gestione=JSON.parse(localStorage.getItem('rc_gestione')||'{}');
   var gCostiFissi=gestione.costiFissi||[];
   var gVendite=gestione.vendite||{};
@@ -3063,7 +3063,41 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo){
   var costoFissoPax=costoPerUnita*(p.coefficiente||1);
   var totVero=totPrimario+(costoFissoPax*pax);
   var fcVeroP=ricavo>0?(totVero/ricavo*100):0;
-  document.getElementById('fc-fisso-pax').textContent=eur(costoFissoPax);
+  /* ── tabella riepilogativa a cascata ── */
+  var riep=document.getElementById('fc-riepilogo');
+  if(riep){
+    var pvG=p.prezzoVendita||0;
+    if(!(pvG>0)){
+      riep.innerHTML='<div style="font-size:12px;color:#aaa;">Inserisci il prezzo di vendita del piatto per vedere il riepilogo.</div>';
+    } else {
+      var pvN=pvG/1.10, ivaV=pvG-pvN, mpP=totPrimario/pax, fixP=costoFissoPax, tcP=mpP+fixP, mgP2=pvN-tcP;
+      var multi=pax>1;
+      var mgPct=pvN>0?mgP2/pvN*100:0;
+      var mgC=mgPct>=15?'#2d7d46':mgPct>=5?'#b45309':'#c0392b';
+      function pc(v){return pvN>0?(v/pvN*100).toFixed(1)+'%':'';}
+      function rw(lab,v,pct,o){
+        o=o||{};
+        return '<tr style="'+(o.bold?'font-weight:700;background:#faf9f6;':'')+(o.top?'border-top:2px solid #e0ded8;':'')+'">'
+          +'<td style="padding:6px 8px;'+(o.sub?'padding-left:20px;color:#666;':'')+'">'+lab+'</td>'
+          +'<td style="padding:6px 8px;text-align:right;white-space:nowrap;'+(o.col?'color:'+o.col+';':'')+'">'+(o.neg?'− ':'')+eur(v)+'</td>'
+          +(multi?'<td style="padding:6px 8px;text-align:right;white-space:nowrap;color:#777;'+(o.col?'color:'+o.col+';':'')+'">'+(o.neg?'− ':'')+eur(v*pax)+'</td>':'')
+          +'<td style="padding:6px 8px;text-align:right;color:'+(o.col||'#888')+';white-space:nowrap;">'+(pct||'')+'</td></tr>';
+      }
+      riep.innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px;">'
+        +'<thead><tr style="color:#888;font-size:11px;text-transform:uppercase;border-bottom:1px solid #e0ded8;">'
+        +'<th style="text-align:left;padding:6px 8px;">Per porzione</th><th style="text-align:right;padding:6px 8px;">&euro;</th>'
+        +(multi?'<th style="text-align:right;padding:6px 8px;">&times; '+pax+' porz.</th>':'')
+        +'<th style="text-align:right;padding:6px 8px;">% del netto</th></tr></thead><tbody>'
+        +rw('Prezzo di vendita (IVA inclusa)',pvG,'')
+        +rw('IVA 10%',ivaV,'',{neg:true,sub:true})
+        +rw('Ricavo netto',pvN,'100%',{bold:true,top:true})
+        +rw('Materie prime',mpP,pc(mpP),{neg:true,sub:true})
+        +rw('Costi fissi (quota)',fixP,pc(fixP),{neg:true,sub:true})
+        +rw('Costi totali',tcP,pc(tcP),{bold:true,top:true})
+        +rw('Margine',mgP2,mgPct.toFixed(1)+'%',{bold:true,top:true,col:mgC})
+        +'</tbody></table>';
+    }
+  }
   var notaPrim=document.getElementById('fc-nota-primario');if(notaPrim)notaPrim.style.display='none';
   var vp2El=document.getElementById('fc-vero-perc2');
   if(vp2El){vp2El.textContent=fcVeroP>0?fcVeroP.toFixed(1)+'%':'-';vp2El.style.color='#1a1a1a';}
@@ -3812,6 +3846,8 @@ function renderGuida(){
       +'<p><strong>Costo materie prime / porzione</strong>, <strong>Prezzo di vendita</strong> (IVA inclusa, con sotto il netto) e <strong>Margine sulle materie prime</strong> (prezzo netto meno costo ingredienti). Se imposti più di 1 porzione con lo slider, sotto compare una riga con i totali per quel numero di porzioni.</p>'
       +'<h4>Food cost "vero"</h4>'
       +'<p>Appare solo se hai salvato i Costi di gestione del periodo. Include la quota di costi fissi attribuita a ogni piatto, ponderata per coefficiente di complessità. Il box mostra la percentuale di costi totali e, sotto, una pillola <strong>Margine</strong> che decide il colore: verde da 15%, ambra tra 5% e 15%, rossa sotto il 5%. Le soglie 28/35% del food cost primario non si applicano qui, perché includono anche i costi fissi.</p>'
+      +'<h4>Tabella riepilogativa</h4>'
+      +'<p>Nella card "Food cost vero" una tabella a cascata mostra, <strong>per porzione e in euro</strong>: prezzo di vendita, IVA, ricavo netto, materie prime, quota di costi fissi, costi totali e <strong>margine</strong>, con la percentuale sul netto. Con più porzioni impostate sullo slider compare anche la colonna con i totali. Tutti i valori sono al netto dell\'IVA, quindi non cambiano con l\'interruttore IVA.</p>'
       +'<h4>Composizione del prezzo di vendita</h4>'
       +'<p>Nella card "Food cost vero" una barra a segmenti mostra <strong>dove va il prezzo di vendita</strong> di una porzione: ingredienti, le voci di costo fisso più pesanti (personale, affitto, utenze…), gli altri fissi e il <strong>margine</strong>. Ogni voce riporta importo per porzione e percentuale.</p>'
       +'<ul>'
