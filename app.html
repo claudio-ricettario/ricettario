@@ -4189,6 +4189,9 @@ function renderGuida(){
       +'<tr><td>? Puzzle</td><td>Bassa</td><td>Alto</td><td>Promuovi di più, migliora la posizione nel menu</td></tr>'
       +'<tr><td>&#128021; Dog</td><td>Bassa</td><td>Basso</td><td>Valuta se mantenerlo in carta</td></tr>'
       +'</table>'
+      +'<h4>Cosa fare</h4>'
+      +'<p>Sotto il grafico il riquadro <strong>Cosa fare</strong> propone un\'azione per ogni classe, con numeri calcolati dai tuoi dati: per i <strong>Plowhorse</strong> di quanto ritoccare il prezzo per arrivare al margine medio, per i <strong>Puzzle</strong> quante porzioni mancano per superare la soglia, per i <strong>Dog</strong> se dopo i costi fissi sono in perdita. Sono indicazioni di partenza: non conoscono stagionalità, qualità percepita o abitudini dei clienti.</p>'
+      +'<p>La pagina segue il flusso di lavoro: filtro la categoria, inserisco le porzioni nella tabella, poi leggo soglie, grafico e suggerimenti. Lo stesso ordine vale nel PDF.</p>'
       +'<h4>Note tecniche</h4>'
       +'<ul>'
       +'<li><strong>Come si calcola (metodo originale Kasavana &amp; Smith):</strong> la soglia del margine è il <strong>margine medio ponderato sulle vendite</strong> (i piatti più venduti pesano di più); un piatto è <strong>popolare</strong> se la sua quota di vendite è almeno il <strong>70% della quota attesa</strong> (70% × 1/N, con N = piatti venduti nell\'analisi). La soglia in porzioni è indicata in alto a destra.</li>'
@@ -5327,7 +5330,7 @@ function renderMenuEngineering(){
   svg+='</svg>';
 
   /* table */
-  var order={star:0,plowhorse:1,puzzle:2,dog:3};
+  var order={star:0,plowhorse:1,puzzle:2,dog:3,nd:4};
   var rows=items.slice().sort(function(a,b){return order[a.classe]-order[b.classe];}).map(function(it){
     var ci=CI[it.classe];
     var fcPct=it.pv>0?(it.fc/it.pv*100).toFixed(1)+'%':'-';
@@ -5365,8 +5368,55 @@ function renderMenuEngineering(){
     +_meKpi('Soglia di popolarità',Math.round(avgPop)+' pz','70% della quota attesa · '+soldItems.length+' piatti venduti')
     +'</div>';
 
+  /* riquadro "Cosa fare": suggerimenti per classe, con numeri calcolati dai dati */
+  function _meSuggerimenti(){
+    function eu(v){return '€ '+v.toFixed(2).replace('.',',');}
+    function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+    var GEN={
+      star:'Alta popolarità e alto margine: sono i piatti che reggono il menu. Mantieni prezzo e ricetta e dai loro visibilità: l\'etichetta <strong>Consigliato</strong> li porta in cima alla categoria nel menu digitale.',
+      plowhorse:'Molto venduti ma con margine sotto la media: conviene ritoccare il prezzo di poco o ridurre il costo del piatto (porzione, ingredienti), senza perdere clienti.',
+      puzzle:'Buon margine ma poco venduti: vanno fatti conoscere. Etichette <strong>Consigliato</strong> o <strong>Novità</strong>, proposta da parte della sala, piatto del giorno. Evita di abbassare il prezzo.',
+      dog:'Poco venduti e con margine basso: valuta se toglierli, sostituirli o rilanciarli con una ricetta o un prezzo diverso.'
+    };
+    function riga(it){
+      var t='';
+      if(it.classe==='plowhorse'){
+        var gap=avgMargine-it.margine;
+        if(gap>0) t='per arrivare al margine medio servono circa <strong>+'+eu(gap)+'</strong> netti (<strong>+'+eu(gap*1.10)+'</strong> sul prezzo di menu), oppure un costo più basso di pari importo';
+      } else if(it.classe==='puzzle'){
+        var man=Math.ceil(avgPop-it.pop);
+        if(man>0) t='mancano circa <strong>'+man+' porzioni</strong> per superare la soglia di popolarità';
+      } else if(it.classe==='dog'){
+        t='margine '+eu(it.margine)+', '+it.pop+' porzioni';
+        if(it.mgF!==null&&it.mgF<0) t+=' · dopo i costi fissi è <strong style="color:#c0392b;">in perdita ('+eu(it.mgF)+' a porzione)</strong>';
+      } else if(it.classe==='star'){
+        t='margine '+eu(it.margine)+', '+it.pop+' porzioni';
+      }
+      return '<li style="margin-bottom:3px;"><strong>'+esc2(it.nome)+'</strong>'+(t?' — '+t:'')+'</li>';
+    }
+    var h='';
+    ['star','plowhorse','puzzle','dog'].forEach(function(k){
+      var l=items.filter(function(it){return it.classe===k;});
+      if(!l.length)return;
+      var c=CI[k];
+      h+='<div style="margin-bottom:12px;break-inside:avoid;">'
+        +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;"><span style="background:'+c.bg+';color:'+c.color+';font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;">'+c.emoji+' '+c.label+' ('+l.length+')</span></div>'
+        +'<div style="font-size:11px;color:#666;line-height:1.6;margin-bottom:4px;">'+GEN[k]+'</div>'
+        +'<ul style="margin:0 0 0 18px;padding:0;font-size:11px;color:#333;line-height:1.6;">'+l.map(riga).join('')+'</ul></div>';
+    });
+    var nd=items.filter(function(it){return it.classe==='nd';});
+    if(nd.length) h+='<div style="margin-bottom:8px;font-size:11px;color:#888;"><strong>N/D ('+nd.length+')</strong>: inserisci le porzioni vendute per classificare '+nd.map(function(it){return esc2(it.nome);}).join(', ')+'.</div>';
+    if(!h) return '';
+    return '<div style="margin-top:16px;padding:14px 16px;background:#faf9f6;border:1px solid #e8e5de;border-radius:10px;">'
+      +'<div style="font-size:12px;font-weight:700;color:#3d2b1f;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;">Cosa fare</div>'
+      +h
+      +'<div style="font-size:10px;color:#999;font-style:italic;margin-top:6px;">Indicazioni di partenza calcolate sui dati: non conoscono stagionalità, qualità percepita o abitudini dei clienti. La decisione resta tua.</div>'
+      +'</div>';
+  }
+  var sugHtml=_meSuggerimenti();
+
   /* salva svg e rows per la stampa */
-  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,kpi:kpiHtml,periodo:_mePeriodo||(_g.periodo||''),hasFissi:hasFissi};
+  window._mePrintData={svg:svg,rows:rows,avgMargine:avgMargine,avgPop:avgPop,kpi:kpiHtml,sug:sugHtml,periodo:_mePeriodo||(_g.periodo||''),hasFissi:hasFissi};
 
   /* build category selector — only cats present in items (pre-filter) */
   var allItems2=piatti.map(function(p,i){
@@ -5388,9 +5438,7 @@ function renderMenuEngineering(){
     +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128424;&#65039; Stampa PDF</button>'
     +'</div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">'+catBtns+'</div>'
-    +kpiHtml
-    +svg
-    +'<div style="margin-top:16px;overflow-x:auto;">'
+    +'<div style="margin-bottom:16px;overflow-x:auto;">'
     +'<table style="width:100%;border-collapse:collapse;font-size:12px;">'
     +'<thead><tr style="background:#faf9f6;border-bottom:2px solid #e8e5de;">'
     +'<th style="padding:7px 8px;text-align:left;font-weight:600;">Piatto</th>'
@@ -5405,12 +5453,9 @@ function renderMenuEngineering(){
     +'</tr></thead>'
     +'<tbody>'+rows+'</tbody>'
     +'</table></div>'
-    +'<div style="margin-top:12px;padding:10px 14px;background:#faf9f6;border-radius:8px;border:1px solid #e8e5de;font-size:10px;color:#888;line-height:1.7;">'
-    +'⭐ <strong>Star</strong>: alta popolarità + alto margine — mantieni e promuovi &nbsp;&nbsp;'
-    +'<span style="color:#15803d;">🐴 <strong>Plowhorse</strong></span>: alta popolarità + basso margine — riduci i costi o ritocca il prezzo &nbsp;&nbsp;'
-    +'<span style="color:#6366f1;">? <strong>Puzzle</strong></span>: poco venduto + alto margine — promuovi di più &nbsp;&nbsp;'
-    +'<span style="color:#6b7280;">🐕 <strong>Dog</strong></span>: poco venduto + basso margine — valuta se mantenerlo'
-    +'</div>';
+    +kpiHtml
+    +svg
+    +sugHtml;
 }
 
 function stampaME(){
@@ -5436,18 +5481,15 @@ function stampaME(){
     +'</style></head><body>'
     +'<h1>&#128202; Menu Engineering</h1>'
     +'<div class="meta">'+(periodo?'Periodo: <strong>'+periodo+'</strong> &nbsp;|&nbsp; ':'')+'Stampato il '+oggi+'</div>'
-    +(d.kpi||'')
-    +d.svg
-    +'<table><thead><tr>'
+    +'<table style="margin:0 0 16px;"><thead><tr>'
     +'<th>Piatto</th><th>Cat.</th><th style="text-align:center;">Porzioni</th>'
     +'<th style="text-align:right;">Prezzo netto</th><th style="text-align:right;">FC</th>'
     +'<th style="text-align:right;">Margine</th>'+(d.hasFissi?'<th style="text-align:right;">Dopo fissi</th>':'')+'<th style="text-align:right;">FC%</th>'
     +'<th style="text-align:center;">Classe</th>'
     +'</tr></thead><tbody>'+rowsPDF+'</tbody></table>'
-    +'<div class="legend">⭐ <strong>Star</strong>: alta popolarità + alto margine &nbsp;|&nbsp; '
-    +'🐴 <strong>Plowhorse</strong>: alta popolarità + basso margine &nbsp;|&nbsp; '
-    +'? <strong>Puzzle</strong>: poco venduto + alto margine &nbsp;|&nbsp; '
-    +'🐕 <strong>Dog</strong>: poco venduto + basso margine</div>'
+    +(d.kpi||'')
+    +d.svg
+    +(d.sug||'')
     +'<script>window.onload=function(){window.print();}<\/script>'
     +'</body></html>';
   var w=window.open('','_blank','width=860,height=940');
