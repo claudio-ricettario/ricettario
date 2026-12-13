@@ -3024,6 +3024,43 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo){
   document.getElementById('fc-vero-cupp').textContent=eur(costoPerUnita)+'/unità pond.';
 }
 
+/* righe "porzioni vendute" raggruppate per categoria (collassabili) */
+var _GEST_CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+function _gestPiattiRowsHtml(gVendite){
+  var items=piatti.reduce(function(a,p,i){if(p.nelMenu)a.push({p:p,i:i});return a;},[]);
+  if(!items.length) return '<tr><td colspan="4" style="text-align:center;color:#aaa;padding:12px;font-size:13px;">Nessun piatto nel menu. Attiva ★ nel tab Piatti.</td></tr>';
+  var by={};
+  items.forEach(function(it){var c=it.p.categoria||'Altro';(by[c]=by[c]||[]).push(it);});
+  var cats=Object.keys(by).sort(function(a,b){
+    var ia=_GEST_CAT_ORDER.indexOf(a),ib=_GEST_CAT_ORDER.indexOf(b);
+    if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib||a.localeCompare(b,'it');
+  });
+  var h='';
+  cats.forEach(function(c,ci){
+    var tot=by[c].reduce(function(s,it){return s+(parseFloat(gVendite[it.p.nome])||0);},0);
+    h+='<tr class="gest-cat-hd" data-cat="'+ci+'" onclick="gestToggleCat('+ci+')" style="cursor:pointer;background:#faf9f6;border-top:1px solid #e5e2d9;">'
+      +'<td colspan="2" style="padding:7px 6px;font-weight:700;font-size:12px;color:#b8722a;text-transform:uppercase;letter-spacing:.06em;"><span id="gest-chev-'+ci+'" style="display:inline-block;width:12px;">&#9656;</span> '+c+' <span style="font-weight:400;color:#aaa;">('+by[c].length+')</span></td>'
+      +'<td colspan="2" style="padding:7px 6px;text-align:right;font-size:12px;color:#888;" id="gest-cat-tot-'+ci+'" data-cat="'+ci+'">'+tot+' porz.</td></tr>';
+    by[c].forEach(function(it){
+      var p=it.p,i=it.i,porz=gVendite[p.nome]||0,coeff=p.coefficiente||1;
+      h+='<tr class="gest-cat-row gest-cat-'+ci+'" style="display:none;">'
+        +'<td style="padding:5px 6px 5px 20px;">'+p.nome+'</td>'
+        +'<td style="text-align:center;padding:5px 6px;">'+coeff+'</td>'
+        +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="'+porz+'" data-idx="'+i+'" data-cat="'+ci+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
+        +'<td style="text-align:right;padding:5px 6px;" id="gest-up-'+i+'">'+(parseFloat(porz)*coeff).toFixed(1)+'</td>'
+        +'</tr>';
+    });
+  });
+  return h;
+}
+function gestToggleCat(ci){
+  var rows=document.querySelectorAll('.gest-cat-'+ci);
+  var open=rows.length&&rows[0].style.display==='none';
+  rows.forEach(function(r){r.style.display=open?'':'none';});
+  var ch=document.getElementById('gest-chev-'+ci);
+  if(ch)ch.innerHTML=open?'&#9662;':'&#9656;';
+}
+
 function openGestioneModal(){
   var gestione=JSON.parse(localStorage.getItem('rc_gestione')||'{}');
   document.getElementById('gest-periodo').value=gestione.periodo||'';
@@ -3039,17 +3076,7 @@ function openGestioneModal(){
   gestioneUpdateCostiVariabili();
   gestioneUpdateBEP();
   var gVendite=gestione.vendite||{};
-  var _mp=piatti.reduce(function(a,p,i){if(p.nelMenu)a.push({p:p,i:i});return a;},[]);
-  document.getElementById('gest-piatti-tbody').innerHTML=_mp.length
-    ?_mp.map(function(item){var p=item.p;var i=item.i;
-      var porz=gVendite[p.nome]||0;var coeff=p.coefficiente||1;
-      return '<tr>'
-        +'<td style="padding:5px 6px;">'+p.nome+'</td>'
-        +'<td style="text-align:center;padding:5px 6px;">'+coeff+'</td>'
-        +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="'+porz+'" data-idx="'+i+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
-        +'<td style="text-align:right;padding:5px 6px;" id="gest-up-'+i+'">'+(parseFloat(porz)*coeff).toFixed(1)+'</td>'
-        +'</tr>';}).join('')
-    :'<tr><td colspan="4" style="text-align:center;color:#aaa;padding:12px;font-size:13px;">Nessun piatto nel menu. Attiva ★ nel tab Piatti.</td></tr>';
+  document.getElementById('gest-piatti-tbody').innerHTML=_gestPiattiRowsHtml(gVendite);
   gestioneUpdateUnitePond();
   document.getElementById('gestione-modal').style.display='';
 }
@@ -3131,6 +3158,15 @@ function gestioneUpdateUnitePond(){
     var cell=document.getElementById('gest-up-'+idx);
     if(cell)cell.textContent=up.toFixed(1);
   });
+  /* totale porzioni per categoria nelle intestazioni */
+  var _ct={};
+  document.querySelectorAll('#gest-piatti-tbody input[data-cat]').forEach(function(inp){
+    _ct[inp.dataset.cat]=(_ct[inp.dataset.cat]||0)+(parseFloat(inp.value)||0);
+  });
+  Object.keys(_ct).forEach(function(ci){
+    var el=document.getElementById('gest-cat-tot-'+ci);
+    if(el)el.textContent=_ct[ci]+' porz.';
+  });
   document.getElementById('gest-unita-pond').textContent=totUp.toFixed(1);
   var cpu=totUp>0?totCostiFissi/totUp:0;
   document.getElementById('gest-costo-unita').textContent=totUp>0?(eur(cpu)+'/unità pond.'):'-';
@@ -3192,11 +3228,22 @@ function stampaGestione(){
   var righeV=cv.map(function(v){
     return '<tr><td>'+v.nome+'</td><td style="text-align:right;">'+feur(parseFloat(v.importo)||0)+'</td></tr>';
   }).join('');
-  var righeP=piatti.filter(function(p){return p.nelMenu;}).map(function(p){
-    var porz=parseFloat(vendite[p.nome]||0);
-    var coeff=p.coefficiente||1;
-    return '<tr><td>'+p.nome+'</td><td style="text-align:center;">'+coeff+'</td><td style="text-align:right;">'+porz+'</td><td style="text-align:right;">'+(porz*coeff).toFixed(1)+'</td></tr>';
-  }).filter(function(r){return r.indexOf('>0<')<0||true;}).join('');
+  var righeP='';
+  (function(){
+    var by={};
+    piatti.filter(function(p){return p.nelMenu;}).forEach(function(p){var c=p.categoria||'Altro';(by[c]=by[c]||[]).push(p);});
+    Object.keys(by).sort(function(a,b){
+      var ia=_GEST_CAT_ORDER.indexOf(a),ib=_GEST_CAT_ORDER.indexOf(b);
+      if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib||a.localeCompare(b,'it');
+    }).forEach(function(c){
+      var tot=by[c].reduce(function(s,p){return s+(parseFloat(vendite[p.nome])||0);},0);
+      righeP+='<tr><td colspan="3" style="padding-top:10px;font-weight:700;color:#b8722a;text-transform:uppercase;font-size:11px;letter-spacing:.06em;">'+c+'</td><td style="text-align:right;padding-top:10px;color:#888;font-size:11px;">'+tot+' porz.</td></tr>';
+      by[c].forEach(function(p){
+        var porz=parseFloat(vendite[p.nome]||0),coeff=p.coefficiente||1;
+        righeP+='<tr><td style="padding-left:12px;">'+p.nome+'</td><td style="text-align:center;">'+coeff+'</td><td style="text-align:right;">'+porz+'</td><td style="text-align:right;">'+(porz*coeff).toFixed(1)+'</td></tr>';
+      });
+    });
+  })();
   var totUP=piatti.reduce(function(s,p){return s+(parseFloat(vendite[p.nome]||0))*(p.coefficiente||1);},0);
   var html='<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">'
     +'<title>Costi di gestione - '+( g.periodo||'')+'</title>'
@@ -3258,17 +3305,7 @@ function gestioneNuovoPeriodo(){
   document.getElementById('gest-variabili-list').innerHTML='';
   gestioneUpdateCostiFissi();
   gestioneUpdateCostiVariabili();
-  var _mp2=piatti.reduce(function(a,p,i){if(p.nelMenu)a.push({p:p,i:i});return a;},[]);
-  document.getElementById('gest-piatti-tbody').innerHTML=_mp2.length
-    ?_mp2.map(function(item){var p=item.p;var i=item.i;
-      var coeff=p.coefficiente||1;
-      return '<tr>'
-        +'<td style="padding:5px 6px;">'+p.nome+'</td>'
-        +'<td style="text-align:center;padding:5px 6px;">'+coeff+'</td>'
-        +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="0" data-idx="'+i+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
-        +'<td style="text-align:right;padding:5px 6px;" id="gest-up-'+i+'">0.0</td>'
-        +'</tr>';}).join('')
-    :'<tr><td colspan="4" style="text-align:center;color:#aaa;padding:12px;font-size:13px;">Nessun piatto nel menu. Attiva ★ nel tab Piatti.</td></tr>';
+  document.getElementById('gest-piatti-tbody').innerHTML=_gestPiattiRowsHtml({});
   gestioneUpdateUnitePond();
   renderFoodCost();
 }
