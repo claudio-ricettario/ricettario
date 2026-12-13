@@ -807,10 +807,11 @@ textarea{resize:vertical;min-height:60px;}
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><div class="metric-label">Costo MP totale</div><div class="metric-value" id="fc-costo">-</div></div>
-      <div class="metric"><div class="metric-label">Costo MP / pax</div><div class="metric-value" id="fc-pax">-</div></div>
-      <div class="metric"><div class="metric-label">Ricavo totale</div><div class="metric-value" id="fc-ricavo">-</div></div>
+      <div class="metric"><div class="metric-label">Costo materie prime / porzione</div><div class="metric-value" id="fc-pax">-</div></div>
+      <div class="metric"><div class="metric-label">Prezzo di vendita</div><div class="metric-value" id="fc-ricavo">-</div><div id="fc-ricavo-sub" style="font-size:11px;color:#aaa;margin-top:2px;"></div></div>
+      <div class="metric"><div class="metric-label">Margine sulle materie prime</div><div class="metric-value" id="fc-costo">-</div><div id="fc-costo-sub" style="font-size:11px;color:#aaa;margin-top:2px;"></div></div>
     </div>
+    <div id="fc-tot-line" style="display:none;font-size:12px;color:#777;margin:-6px 2px 14px;"></div>
     <div class="card">
       <div class="section-label">Voci di costo (ordinate per peso)</div>
       <table>
@@ -2948,6 +2949,8 @@ function renderFoodCost(){
     ['fc-costo','fc-pax','fc-ricavo','fc-perc'].forEach(function(id){
       var el=document.getElementById(id);if(el){el.textContent='-';el.className='metric-value';}
     });
+    ['fc-ricavo-sub','fc-costo-sub'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='';});
+    var tl0=document.getElementById('fc-tot-line');if(tl0)tl0.style.display='none';
     var tb=document.getElementById('fc-tbody');if(tb)tb.innerHTML='<tr><td colspan="4" style="text-align:center;color:#aaa;padding:16px;">Seleziona un piatto per vedere il food cost</td></tr>';
     var bb=document.getElementById('benchmark-tbody');if(bb)bb.innerHTML='';
     var vc=document.getElementById('fc-vero-card');if(vc)vc.style.display='none';
@@ -2993,9 +2996,18 @@ function renderFoodCost(){
   var ricavoNet=pvNet*pax;
   var fcP=ricavoNet>0?(totNet/ricavoNet*100):0;
 
-  document.getElementById('fc-costo').textContent=eur(tot);
+  /* card: costo MP / porzione · prezzo di vendita (IVA incl., con netto) · margine sulle MP (su netti) */
   document.getElementById('fc-pax').textContent=eur(pax1);
-  document.getElementById('fc-ricavo').textContent=pv>0?eur(ricavo):'-';
+  document.getElementById('fc-ricavo').textContent=pv>0?eur(pv):'-';
+  var rsub=document.getElementById('fc-ricavo-sub');if(rsub)rsub.textContent=pv>0?'netto IVA '+eur(pvNet):'';
+  var margMp=pvNet-(totNet/pax);
+  document.getElementById('fc-costo').textContent=pv>0?eur(margMp):'-';
+  var csub=document.getElementById('fc-costo-sub');if(csub)csub.textContent=pv>0&&pvNet>0?(margMp/pvNet*100).toFixed(0)+'% del prezzo netto':'';
+  var tline=document.getElementById('fc-tot-line');
+  if(tline){
+    if(pax>1){tline.style.display='';tline.textContent='× '+pax+' porzioni: costo materie prime '+eur(tot)+(pv>0?' · ricavo netto '+eur(ricavoNet):'');}
+    else tline.style.display='none';
+  }
   var fcEl=document.getElementById('fc-perc');
   if(fcP>0){fcEl.textContent=fcP.toFixed(1)+'%';fcEl.className='metric-value '+fcC(fcP);}
   else{fcEl.textContent='-';fcEl.className='metric-value';}
@@ -3794,10 +3806,12 @@ function renderGuida(){
       +'<ul>'
       +'<li><strong>Food cost %</strong> = costo materie prime / prezzo di vendita &times; 100</li>'
       +'<li>Verde ≤28% &middot; Giallo 28&#x2013;35% &middot; Rosso &gt;35%</li>'
-      +'<li>Il <strong>benchmark</strong> mostra la media del locale rispetto agli standard di settore.</li>'
+      +'<li>Il <strong>benchmark</strong> confronta il tuo prezzo con la fascia consigliata: "Sopra target" (verde) significa che il piatto è venduto a più del necessario per rispettare il food cost, "Sotto target" (rosso) che il prezzo è basso.</li>'
       +'</ul>'
+      +'<h4>Le tre card sotto i box</h4>'
+      +'<p><strong>Costo materie prime / porzione</strong>, <strong>Prezzo di vendita</strong> (IVA inclusa, con sotto il netto) e <strong>Margine sulle materie prime</strong> (prezzo netto meno costo ingredienti). Se imposti più di 1 porzione con lo slider, sotto compare una riga con i totali per quel numero di porzioni.</p>'
       +'<h4>Food cost "vero"</h4>'
-      +'<p>Appare solo se hai salvato i Costi di gestione del periodo. Include la quota di costi fissi attribuita a ogni piatto, ponderata per coefficiente di complessità.</p>'
+      +'<p>Appare solo se hai salvato i Costi di gestione del periodo. Include la quota di costi fissi attribuita a ogni piatto, ponderata per coefficiente di complessità. Il box mostra la percentuale di costi totali e, sotto, una pillola <strong>Margine</strong> che decide il colore: verde da 15%, ambra tra 5% e 15%, rossa sotto il 5%. Le soglie 28/35% del food cost primario non si applicano qui, perché includono anche i costi fissi.</p>'
       +'<h4>Composizione del prezzo di vendita</h4>'
       +'<p>Nella card "Food cost vero" una barra a segmenti mostra <strong>dove va il prezzo di vendita</strong> di una porzione: ingredienti, le voci di costo fisso più pesanti (personale, affitto, utenze…), gli altri fissi e il <strong>margine</strong>. Ogni voce riporta importo per porzione e percentuale.</p>'
       +'<ul>'
