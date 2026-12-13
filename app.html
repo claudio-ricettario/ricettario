@@ -773,6 +773,7 @@ textarea{resize:vertical;min-height:60px;}
   <div id="tab-foodcost" class="section">
     <h2>Analisi food cost</h2>
     <p class="muted">Seleziona un piatto per analizzarne il food cost</p>
+    <div id="gest-card" onclick="openGestioneModal()" style="cursor:pointer;margin-bottom:14px;"></div>
     <div class="controls">
       <div class="ctrl-group" style="flex:1;flex-direction:column;align-items:flex-start;gap:4px;">
         <span>Piatto</span>
@@ -786,9 +787,6 @@ textarea{resize:vertical;min-height:60px;}
         <span>Porzioni</span>
         <input type="range" id="sl-port2" min="1" max="100" step="1" value="4" oninput="syncSlider(this)"/>
         <span class="val" id="val-port2">4</span>
-      </div>
-      <div class="ctrl-group">
-        <button class="btn-sm" onclick="openGestioneModal()" style="white-space:nowrap;">&#9881; Costi di gestione</button>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
@@ -2905,7 +2903,44 @@ function fmtQtaFC(qta,unit){
   return (Math.round(qta*100)/100)+unit;
 }
 
+/* card riepilogo Costi di gestione (in cima ad Analisi food cost) */
+function renderGestioneCard(){
+  var el=document.getElementById('gest-card');
+  if(!el)return;
+  var g={};
+  try{g=JSON.parse(localStorage.getItem('rc_gestione')||'{}');}catch(e){}
+  var cf=g.costiFissi||[],cv=g.costiVariabili||[];
+  var totF=cf.reduce(function(s,v){return s+(parseFloat(v.importo)||0);},0);
+  var totV=cv.reduce(function(s,v){return s+(parseFloat(v.importo)||0);},0);
+  var sc=parseFloat(g.scontrinoMedio)||0,cop=parseFloat(g.copertiPeriodo)||0;
+  var fatt=sc*cop;
+  var mc=fatt>0?((fatt-totV)/fatt*100):0;
+  var bepE=mc>0?totF/(mc/100):0;
+  var bepC=sc>0?Math.ceil(bepE/sc):0;
+  var compilato=totF>0||totV>0||fatt>0;
+  if(!compilato){
+    el.innerHTML='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fffbeb;border:1px solid #f5c842;border-left:4px solid #e6a817;border-radius:10px;padding:12px 16px;">'
+      +'<span style="font-size:22px;">&#9881;</span>'
+      +'<div style="flex:1;min-width:200px;"><div style="font-weight:700;font-size:14px;color:#7c5c2e;">Costi di gestione non compilati</div>'
+      +'<div style="font-size:12px;color:#92400e;">Senza non vengono calcolati il food cost "vero" e il BEP.</div></div>'
+      +'<span style="background:#b8722a;color:#fff;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;white-space:nowrap;">Compila ora &rarr;</span>'
+      +'</div>';
+    return;
+  }
+  function kpi(l,v){return '<div style="min-width:90px;"><div style="font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.4px;">'+l+'</div><div style="font-size:15px;font-weight:700;color:#222;">'+v+'</div></div>';}
+  el.innerHTML='<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:2px solid #e0ded8;border-left:4px solid #b8722a;border-radius:10px;padding:10px 16px;">'
+    +'<div style="min-width:140px;"><div style="font-size:11px;font-weight:700;color:#b8722a;text-transform:uppercase;letter-spacing:.5px;">&#9881; Costi di gestione</div>'
+    +'<div style="font-size:13px;font-weight:600;color:#444;">'+(g.periodo?String(g.periodo).replace(/</g,'&lt;'):'Periodo non indicato')+'</div></div>'
+    +kpi('Costi fissi',eur(totF))
+    +kpi('BEP fatturato',bepE>0?eur(bepE):'-')
+    +kpi('BEP coperti',bepC>0?bepC:'-')
+    +kpi('Coperti periodo',cop>0?cop:'-')
+    +'<span style="margin-left:auto;border:1px solid #d0cec8;border-radius:8px;padding:6px 12px;font-size:12px;color:#555;white-space:nowrap;">&#9998; Modifica</span>'
+    +'</div>';
+}
+
 function renderFoodCost(){
+  renderGestioneCard();
   var sel=document.getElementById('fc-piatto-sel');
   if(!sel||sel.value===''){
     /* reset metrics */
