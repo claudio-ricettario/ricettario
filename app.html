@@ -4191,7 +4191,9 @@ function renderGuida(){
       +'</table>'
       +'<h4>Note tecniche</h4>'
       +'<ul>'
-      +'<li>Le medie (margine e popolarità) sono calcolate <strong>solo sui piatti con almeno 1 porzione venduta</strong> — i piatti a zero non distorcono le soglie.</li>'
+      +'<li><strong>Come si calcola (metodo originale Kasavana &amp; Smith):</strong> la soglia del margine è il <strong>margine medio ponderato sulle vendite</strong> (i piatti più venduti pesano di più); un piatto è <strong>popolare</strong> se la sua quota di vendite è almeno il <strong>70% della quota attesa</strong> (70% × 1/N, con N = piatti venduti nell\'analisi). La soglia in porzioni è indicata in alto a destra.</li>'
+      +'<li>Il calcolo considera <strong>solo i piatti con almeno 1 porzione venduta</strong>: quelli a zero risultano N/D e non alterano le soglie.</li>'
+      +'<li>Il margine di contribuzione (prezzo − food cost) <strong>non è il margine di profitto netto</strong>: quest\'ultimo tiene conto anche di personale, affitto e altri costi, ed è visibile nella colonna "Dopo fissi".</li>'
       +'<li>La scala del grafico si adatta automaticamente ai valori presenti.</li>'
       +'<li>I piatti senza vendite appaiono in tabella con classe <strong>N/D</strong> (grigio) e non compaiono nel grafico.</li>'
       +'<li>Il margine usato per la classificazione è il <strong>margine di contribuzione</strong> (prezzo netto IVA − food cost primario): i costi fissi ci sono comunque, quindi non decidono se un piatto va tenuto. Prezzo e food cost sono sempre al netto IVA, qualunque sia l\'interruttore IVA.</li>'
@@ -5255,9 +5257,11 @@ function renderMenuEngineering(){
     return;
   }
 
+  /* Kasavana & Smith: margine medio PONDERATO sulle vendite; popolare = quota di vendite >= 70% della quota attesa (1/N) */
   var soldItems=items.filter(function(it){return it.pop>0;});
-  var avgMargine=soldItems.length?soldItems.reduce(function(s,it){return s+it.margine;},0)/soldItems.length:0;
-  var avgPop=soldItems.length?soldItems.reduce(function(s,it){return s+it.pop;},0)/soldItems.length:0;
+  var totPopME=soldItems.reduce(function(s,it){return s+it.pop;},0);
+  var avgMargine=totPopME>0?soldItems.reduce(function(s,it){return s+it.margine*it.pop;},0)/totPopME:0;
+  var avgPop=soldItems.length?totPopME*0.70/soldItems.length:0;   /* soglia di popolarità, in porzioni */
 
   items.forEach(function(it){
     if(it.pop===0){it.classe='nd';return;}
@@ -5367,7 +5371,7 @@ function renderMenuEngineering(){
     +'<span style="font-size:13px;font-weight:600;color:#3d2b1f;">&#128202; Menu Engineering</span>'
     +'<input type="text" placeholder="Periodo es. Luglio 2026" value="'+(_mePeriodo||_g.periodo||'')+'" oninput="_meSavePeriodo(this.value);if(window._mePrintData)window._mePrintData.periodo=this.value;" style="font-size:12px;padding:5px 10px;border:1px solid #d0cec8;border-radius:8px;"/>'
     +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128438; Stampa PDF</button>'
-    +'<span style="margin-left:auto;font-size:11px;color:#888;">Media margine: <strong>€ '+avgMargine.toFixed(2)+'</strong> &nbsp;|&nbsp; Media popolarità: <strong>'+Math.round(avgPop)+' pz</strong></span>'
+    +'<span style="margin-left:auto;font-size:11px;color:#888;" title="Margine medio ponderato sulle vendite. Soglia di popolarità = 70% della quota di vendite attesa (1/N piatti)">Margine medio ponderato: <strong>€ '+avgMargine.toFixed(2)+'</strong> &nbsp;|&nbsp; Soglia popolarità (70%): <strong>'+Math.round(avgPop)+' pz</strong></span>'
     +'</div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">'+catBtns+'</div>'
     +svg
@@ -5417,8 +5421,8 @@ function stampaME(){
     +'</style></head><body>'
     +'<h1>&#128202; Menu Engineering</h1>'
     +'<div class="meta">'+(periodo?'Periodo: <strong>'+periodo+'</strong> &nbsp;|&nbsp; ':'')+'Stampato il '+oggi
-    +' &nbsp;|&nbsp; Media margine: <strong>€ '+d.avgMargine.toFixed(2)+'</strong>'
-    +' &nbsp;|&nbsp; Media popolarità: <strong>'+Math.round(d.avgPop)+' pz</strong></div>'
+    +' &nbsp;|&nbsp; Margine medio ponderato: <strong>€ '+d.avgMargine.toFixed(2)+'</strong>'
+    +' &nbsp;|&nbsp; Soglia popolarità (70%): <strong>'+Math.round(d.avgPop)+' pz</strong></div>'
     +d.svg
     +'<table><thead><tr>'
     +'<th>Piatto</th><th>Cat.</th><th style="text-align:center;">Porzioni</th>'
