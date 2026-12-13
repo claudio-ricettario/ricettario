@@ -477,7 +477,7 @@ textarea{resize:vertical;min-height:60px;}
       <button id="btn-nuovo-piatto-home" class="btn-primary no-print" onclick="npReset();showTab('nuovo-piatto')" style="margin-left:auto;white-space:nowrap;">&#43; Aggiungi nuova voce</button>
       <button class="btn-secondary no-print" onclick="printSchedaVuota()" style="white-space:nowrap;" title="Stampa una scheda ricetta vuota da far compilare al cuoco">&#128196; Scheda vuota</button>
       <button id="btn-me" class="btn-secondary no-print" onclick="toggleMenuEngineering()" style="white-space:nowrap;">&#128202; Menu Engineering</button>
-      <button class="btn-secondary no-print" onclick="printMenuCompleto()" style="white-space:nowrap;">&#128438; Stampa menu</button>
+      <button class="btn-secondary no-print" onclick="printMenuCompleto()" style="white-space:nowrap;">&#128424;&#65039; Stampa menu</button>
       <label class="no-print" style="display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#888;white-space:nowrap;margin-left:4px;" title="Prezzo coperto — si aggiorna nel PDF e nel menu digitale">
         Coperto €<input type="number" id="coperto-input" min="0" step="0.50" value="2.00"
           style="width:56px;padding:4px 6px;font-size:13px;border:1px solid #d0cec8;border-radius:6px;text-align:right;"
@@ -494,7 +494,7 @@ textarea{resize:vertical;min-height:60px;}
       <p class="muted" style="margin-bottom:0;">Categoria: Primi piatti &nbsp;&middot;&nbsp; Porzioni base: 4</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="print-btn no-print" id="btn-edit-ricetta" onclick="toggleEditRicetta()">&#9998; Modifica dosi</button>
-        <button class="print-btn no-print" onclick="openRicettaBase()">&#128438; Stampa / PDF</button>
+        <button class="print-btn no-print" onclick="openRicettaBase()">&#128424;&#65039; Stampa / PDF</button>
       </div>
     </div>
     <div id="ricetta-edit-banner" style="display:none;background:#fef3c7;border:1px solid #fbbf24;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;color:#92400e;">
@@ -707,7 +707,7 @@ textarea{resize:vertical;min-height:60px;}
 
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-bottom:24px;flex-wrap:wrap;">
       <button class="btn-danger" id="np-delete-btn" onclick="npElimina()" style="display:none;margin-right:auto;">&#128465; Elimina voce</button>
-      <button class="btn-secondary" id="np-print-btn" onclick="printPiatto(npEditIdx)" style="display:none;">&#128438; Stampa / PDF</button>
+      <button class="btn-secondary" id="np-print-btn" onclick="printPiatto(npEditIdx)" style="display:none;">&#128424;&#65039; Stampa / PDF</button>
       <button class="btn-secondary" onclick="showTab('home')">&#8592; Annulla</button>
       <button class="btn-secondary" onclick="npReset()">&#10005; Svuota</button>
       <button class="btn-primary" id="np-save-btn" style="padding:10px 24px;font-size:14px;" onclick="npSalva()">&#10003; Salva voce</button>
@@ -905,7 +905,7 @@ textarea{resize:vertical;min-height:60px;}
         <div style="display:flex;gap:8px;">
           <button class="btn-sm" onclick="gestioneNuovoPeriodo()">&#10133; Nuovo periodo</button>
           <button class="btn-sm" onclick="gestioneToggleStorico()" id="gest-storico-btn">&#128218; Storico</button>
-          <button class="btn-sm" onclick="stampaGestione()">&#128438; Stampa</button>
+          <button class="btn-sm" onclick="stampaGestione()">&#128424;&#65039; Stampa</button>
         </div>
         <button class="btn-primary" onclick="saveGestione()">Salva</button>
       </div>
@@ -1164,7 +1164,7 @@ textarea{resize:vertical;min-height:60px;}
     <div id="ordine-modal-body"></div>
     <div class="modal-btns">
       <button class="btn-secondary" onclick="closeOrdineModal()">Chiudi</button>
-      <button class="btn-primary" onclick="stampaOrdine()">&#128438; Stampa / PDF</button>
+      <button class="btn-primary" onclick="stampaOrdine()">&#128424;&#65039; Stampa / PDF</button>
     </div>
   </div>
 </div>
@@ -2389,7 +2389,7 @@ function renderFornitori(){
                 +'<span style="color:#666;">'+(o.righe?o.righe.length:0)+' voci</span>'
                 +'</div>'
                 +'<div style="display:flex;gap:4px;margin-top:3px;">'
-                +'<button style="font-size:10px;padding:1px 7px;background:#f0f4ff;border:1px solid #bfdbfe;border-radius:4px;cursor:pointer;color:#1e3a8a;" onclick="ristampaOrdine('+globalIdx+')">&#128438; ristampa</button>'
+                +'<button style="font-size:10px;padding:1px 7px;background:#f0f4ff;border:1px solid #bfdbfe;border-radius:4px;cursor:pointer;color:#1e3a8a;" onclick="ristampaOrdine('+globalIdx+')">&#128424;&#65039; ristampa</button>'
                 +'<button style="font-size:10px;padding:1px 7px;background:#fff0f0;border:1px solid #fca5a5;border-radius:4px;cursor:pointer;color:#b91c1c;" onclick="eliminaOrdine('+globalIdx+');renderFornitori()">&#10005; elimina</button>'
                 +'</div>'
                 +'</div>';
@@ -2603,7 +2603,7 @@ function renderStoricoOrdini(){
       +'<td style="padding:7px 10px;color:#888;font-size:12px;">'+o.nomeAtt+'</td>'
       +'<td style="padding:7px 10px;text-align:right;color:#666;">'+(o.righe?o.righe.length:0)+' voci</td>'
       +'<td style="padding:7px 10px;display:flex;gap:6px;justify-content:flex-end;">'
-      +'<button class="btn-sm" onclick="ristampaOrdine('+i+')">&#128438; Ristampa</button>'
+      +'<button class="btn-sm" onclick="ristampaOrdine('+i+')">&#128424;&#65039; Ristampa</button>'
       +'<button class="btn-sm danger-sm" onclick="eliminaOrdine('+i+')">&#10005;</button>'
       +'</td></tr>';
   });
@@ -3700,10 +3700,10 @@ function renderGuida(){
       +'<div class="gtip">I piatti contrassegnati con <strong style="color:#16a34a;">● attivo</strong> sono quelli attualmente nel menu attivo.</div>'
       +'</div></details>';
 
-    h+='<details class="gs"><summary>&#128438; Stampare una ricetta</summary><div class="gb">'
+    h+='<details class="gs"><summary>&#128424;&#65039; Stampare una ricetta</summary><div class="gb">'
       +'<ol>'
       +'<li>Apri la scheda del piatto.</li>'
-      +'<li>Clicca <strong>&#128438; Stampa</strong> in alto a destra.</li>'
+      +'<li>Clicca <strong>&#128424;&#65039; Stampa</strong> in alto a destra.</li>'
       +'<li>Si apre l\'anteprima di stampa — seleziona la stampante e conferma.</li>'
       +'</ol>'
       +'<div class="gnote">La stampa include ingredienti, procedimento e allergeni. I dati di costo non vengono stampati.</div>'
@@ -3717,7 +3717,7 @@ function renderGuida(){
       +'<li>Inserisci la quantità (le dosi sono preimpostate, modificabili).</li>'
       +'<li>Scegli il metodo di conservazione — la scadenza viene calcolata in automatico.</li>'
       +'<li>Clicca <strong>Avvia</strong> per registrare il lotto.</li>'
-      +'<li>Clicca <strong>&#128438; Etichetta</strong> per stampare l\'etichetta da applicare sul contenitore.</li>'
+      +'<li>Clicca <strong>&#128424;&#65039; Etichetta</strong> per stampare l\'etichetta da applicare sul contenitore.</li>'
       +'</ol>'
       +'<div class="gnote">Il numero lotto viene generato automaticamente nel formato <code>AAAA_MM_GG-001</code>.</div>'
       +'</div></details>';
@@ -3846,8 +3846,8 @@ function renderGuida(){
       +'</ol>'
       +'<h4>Navigare tra i semilavorati</h4>'
       +'<p>La lista funziona a <strong>fisarmonica</strong>: clicca su un semilavorato per aprire il dettaglio; cliccarne un altro chiude automaticamente quello precedente. Clicca di nuovo lo stesso per chiuderlo.</p>'
-      +'<h4>&#128438; Stampa / PDF con quantità</h4>'
-      +'<p>In fondo al dettaglio di ogni semilavorato trovi il pulsante <strong>&#128438; Stampa / PDF</strong>. Prima di generare la scheda, l\'app chiede <em>quanti kg (o litri, pezzi…) vuoi produrre</em> — inserisci la quantità desiderata e le dosi vengono moltiplicate automaticamente. La scheda riporta la resa effettiva e, se diversa dalla base, anche il moltiplicatore applicato. Utile per scalare la ricetta senza calcoli manuali.</p>'
+      +'<h4>&#128424;&#65039; Stampa / PDF con quantità</h4>'
+      +'<p>In fondo al dettaglio di ogni semilavorato trovi il pulsante <strong>&#128424;&#65039; Stampa / PDF</strong>. Prima di generare la scheda, l\'app chiede <em>quanti kg (o litri, pezzi…) vuoi produrre</em> — inserisci la quantità desiderata e le dosi vengono moltiplicate automaticamente. La scheda riporta la resa effettiva e, se diversa dalla base, anche il moltiplicatore applicato. Utile per scalare la ricetta senza calcoli manuali.</p>'
       +'<h4>Coefficiente di complessità (0,1&#x2013;10, anche decimale)</h4>'
       +'<p>Misura l\'impegno attivo (tempo uomo + attrezzatura occupata). <strong>NON</strong> include cotture passive. Vale per semilavorati e piatti finiti, e serve a ripartire i costi fissi: più il coefficiente è alto, più costi fissi si porta dietro ogni porzione.</p>'
       +'<table><tr><th>Fascia</th><th>Significato</th></tr>'
@@ -3897,7 +3897,7 @@ function renderGuida(){
       +'<p>Clicca su un piatto nella lista per espandere la scheda in <strong>sola lettura</strong>: ingredienti con codice MP/SL, dosi, costi, procedimento e allergeni. In fondo alla scheda trovi due pulsanti:</p>'
       +'<ul>'
       +'<li><strong>&#9998; Modifica</strong> — apre il form di modifica completo (solo admin)</li>'
-      +'<li><strong>&#128438; Stampa / PDF</strong> — genera la scheda ricetta stampabile</li>'
+      +'<li><strong>&#128424;&#65039; Stampa / PDF</strong> — genera la scheda ricetta stampabile</li>'
       +'</ul>'
       +'<p>Clicca di nuovo sulla riga del piatto per chiudere la scheda. Aprire una scheda chiude automaticamente le altre aperte.</p>'
       +'<h4>Creare un piatto finito</h4>'
@@ -3961,8 +3961,8 @@ function renderGuida(){
       +'</ol>'
       +'<p>Puoi usarlo strategicamente: se dal Menu Engineering scopri che un piatto è una <em>Star</em> (alta marginalità + alta popolarità), assegnagli "Consigliato" e apparirà in cima automaticamente dopo il prossimo Pubblica.</p>'
       +'<div class="gnote">Le etichette e l\'ordinamento si aggiornano nel menu online solo dopo aver fatto <strong>Pubblica</strong> e push su GitHub.</div>'
-      +'<h4>&#128438; Stampa menu (PDF A4)</h4>'
-      +'<p>Il pulsante <strong>&#128438; Stampa menu</strong> in alto nella sezione <em>La Carte</em> genera un menu cartaceo completo in formato A4, pronto per la stampa o da salvare come PDF. Accanto al pulsante trovi il campo <strong>Coperto €___</strong> — modificalo per aggiornare il prezzo del coperto sia nel PDF che nel menu digitale (ricorda di fare Pubblica dopo la modifica).</p>'
+      +'<h4>&#128424;&#65039; Stampa menu (PDF A4)</h4>'
+      +'<p>Il pulsante <strong>&#128424;&#65039; Stampa menu</strong> in alto nella sezione <em>La Carte</em> genera un menu cartaceo completo in formato A4, pronto per la stampa o da salvare come PDF. Accanto al pulsante trovi il campo <strong>Coperto €___</strong> — modificalo per aggiornare il prezzo del coperto sia nel PDF che nel menu digitale (ricorda di fare Pubblica dopo la modifica).</p>'
       +'<ul>'
       +'<li>Include solo i piatti con stato <strong>● attivo</strong>, raggruppati per categoria nell\'ordine standard (Antipasti, Primi, Secondi…).</li>'
       +'<li>I piatti con l\'etichetta <strong>⭐ Consigliato</strong> appaiono evidenziati con una cornice color ambra.</li>'
@@ -4076,13 +4076,13 @@ function renderGuida(){
       +'<li>La tabella mostra tutti gli ingredienti collegati a quel fornitore, con giacenza attuale e soglia minima — le righe sotto soglia sono evidenziate in arancione.</li>'
       +'<li>Le quantità da ordinare sono pre-calcolate come <em>max(0, soglia minima − giacenza)</em>, ma sono modificabili.</li>'
       +'<li>Il totale stimato si aggiorna in tempo reale (solo per tua consultazione — non appare nel PDF).</li>'
-      +'<li>Clicca <strong>&#128438; Stampa / PDF</strong>: si apre il documento pronto per la stampa (Articolo, Qtà, UM, colonna Note vuota per eventuali annotazioni del fornitore). Salva come PDF dal browser.</li>'
+      +'<li>Clicca <strong>&#128424;&#65039; Stampa / PDF</strong>: si apre il documento pronto per la stampa (Articolo, Qtà, UM, colonna Note vuota per eventuali annotazioni del fornitore). Salva come PDF dal browser.</li>'
       +'<li>Dopo la stampa, la scheda fornitore si aggiorna automaticamente mostrando il nuovo ordine nello storico — senza bisogno di ricaricare la pagina.</li>'
       +'</ol>'
       +'<div class="gnote">I prezzi non vengono inclusi nel PDF inviato al fornitore: conosce già i suoi prezzi e la riservatezza è garantita.</div>'
       +'<h4>&#128203; Storico ordini per fornitore</h4>'
       +'<p>Ogni ordine stampato viene salvato automaticamente. Nella scheda di ogni fornitore compare il bottone <strong>&#128203; Storico (N)</strong>: apre la lista degli ordini effettuati con quel fornitore. Per ogni ordine sono disponibili, su riga separata sotto i dati:</p>'
-      +'<ul><li><strong>&#128438; ristampa</strong> — riapre il PDF dell\'ordine originale</li>'
+      +'<ul><li><strong>&#128424;&#65039; ristampa</strong> — riapre il PDF dell\'ordine originale</li>'
       +'<li><strong>&#10005; elimina</strong> — rimuove l\'ordine dallo storico</li></ul>'
       +'<div class="gnote">Lo storico conserva fino a 200 ordini totali (tutti i fornitori).</div>'
       +'</div></details>';
@@ -4096,7 +4096,7 @@ function renderGuida(){
       +'<li>Scegli il metodo di conservazione — scadenza calcolata automaticamente.</li>'
       +'<li>Clicca <strong>Avvia</strong> &#x2192; lotto registrato (formato <code>AAAA_MM_GG-001</code>). Le giacenze degli ingredienti vengono scalate automaticamente in quel momento.</li>'
       +'<li>Se un ingrediente va in negativo, compare un avviso — aggiorna la giacenza in Magazzino.</li>'
-      +'<li>Clicca <strong>&#128438; Etichetta</strong> per stampare l\'etichetta HACCP.</li>'
+      +'<li>Clicca <strong>&#128424;&#65039; Etichetta</strong> per stampare l\'etichetta HACCP.</li>'
       +'</ol>'
       +'<div class="gnote">Le giacenze negative appaiono in rosso in Magazzino — indicano che la scorta era insufficiente al momento della produzione.</div>'
       +'</div></details>';
@@ -4199,7 +4199,7 @@ function renderGuida(){
       +'<li>Il margine usato per la classificazione è il <strong>margine di contribuzione</strong> (prezzo netto IVA − food cost primario): i costi fissi ci sono comunque, quindi non decidono se un piatto va tenuto. Prezzo e food cost sono sempre al netto IVA, qualunque sia l\'interruttore IVA.</li>'
       +'<li>Se hai compilato i Costi di gestione compare la colonna <strong>Dopo fissi</strong>: il margine dopo la quota di costi fissi del piatto (verde/ambra/rosso). È solo informativa e non cambia la classe: un piatto Star con margine negativo dopo i fissi non copre l\'impegno richiesto.</li>'
       +'</ul>'
-      +'<div class="gtip">Clicca <strong>&#128438; Stampa PDF</strong> per esportare matrice e tabella con il periodo di riferimento indicato.</div>'
+      +'<div class="gtip">Clicca <strong>&#128424;&#65039; Stampa PDF</strong> per esportare matrice e tabella con il periodo di riferimento indicato.</div>'
       +'</div></details>';
 
     // Menu digitale e QR
@@ -4554,7 +4554,7 @@ function renderMenuPreventivi(){
       +'</div>'
       +'<div style="display:flex;gap:6px;flex-wrap:wrap;">'
       +'<button class="btn-sm" onclick="apriModificaMenu('+i+')">&#9998; Modifica</button>'
-      +'<button class="btn-sm" onclick="stampaMenuPDF('+i+')">&#128438; Stampa PDF</button>'
+      +'<button class="btn-sm" onclick="stampaMenuPDF('+i+')">&#128424;&#65039; Stampa PDF</button>'
       +'<button class="btn-sm" onclick="stampaListaProduzione('+i+')" style="color:#2d7d46;">&#128203; Lista produzione</button>'
       +'<button class="btn-sm danger-sm" onclick="eliminaMenu('+i+')">&#10005;</button>'
       +'</div>'
@@ -5370,7 +5370,7 @@ function renderMenuEngineering(){
     '<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">'
     +'<span style="font-size:13px;font-weight:600;color:#3d2b1f;">&#128202; Menu Engineering</span>'
     +'<input type="text" placeholder="Periodo es. Luglio 2026" value="'+(_mePeriodo||_g.periodo||'')+'" oninput="_meSavePeriodo(this.value);if(window._mePrintData)window._mePrintData.periodo=this.value;" style="font-size:12px;padding:5px 10px;border:1px solid #d0cec8;border-radius:8px;"/>'
-    +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128438; Stampa PDF</button>'
+    +'<button onclick="stampaME()" style="font-size:12px;padding:5px 12px;border:1px solid #3d2b1f;border-radius:8px;background:#3d2b1f;color:#fff;cursor:pointer;">&#128424;&#65039; Stampa PDF</button>'
     +'<span style="margin-left:auto;font-size:11px;color:#888;" title="Margine medio ponderato sulle vendite. Soglia di popolarità = 70% della quota di vendite attesa (1/N piatti)">Margine medio ponderato: <strong>€ '+avgMargine.toFixed(2)+'</strong> &nbsp;|&nbsp; Soglia popolarità (70%): <strong>'+Math.round(avgPop)+' pz</strong></span>'
     +'</div>'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">'+catBtns+'</div>'
@@ -5792,7 +5792,7 @@ function renderProduzioni(){
       +'<span class="'+scadCls+'" style="font-size:12px;">'+scadLbl+'</span>'
       +(pr.completata?'<span style="font-size:11px;color:#888;">Completata</span>':'<button class="btn-sm" style="background:#e8f4e8;" onclick="completaProduzione('+i+')">&#9632; Completa</button>')
       +(pr.completata?'<button class="btn-sm" style="background:#f0ede6;color:#666;" onclick="eliminaProduzione('+i+')" title="Sposta nello storico">&#128193; Archivia</button>':'')
-      +'<button class="btn-sm" onclick="stampaEtichetta('+i+')">&#128438; Etichetta</button>'
+      +'<button class="btn-sm" onclick="stampaEtichetta('+i+')">&#128424;&#65039; Etichetta</button>'
       +(!pr.completata?'<button class="btn-sm danger-sm" onclick="eliminaProduzione('+i+')">&#10005;</button>':'')
       +'</div>'
       +'</div>'
@@ -7302,7 +7302,7 @@ function renderSemilavorati(){
           +'</div></div>';
       })()
       +'<div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0ede6;display:flex;justify-content:flex-end;">'
-      +'<button class="print-btn" onclick="event.stopPropagation();printSemilavorato('+realIdx+')" style="font-size:12px;padding:6px 14px;">&#128438; Stampa / PDF</button>'
+      +'<button class="print-btn" onclick="event.stopPropagation();printSemilavorato('+realIdx+')" style="font-size:12px;padding:6px 14px;">&#128424;&#65039; Stampa / PDF</button>'
       +'</div>'
       +'</div>'
       +'</div>';
@@ -7850,7 +7850,7 @@ function homeRicettaRow(r,i){
     /* footer con stampa + modifica */
     detailHtml+='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #f0ede6;display:flex;justify-content:space-between;align-items:center;gap:8px;">'
       +(isAdmin?'<button class="btn-secondary" style="font-size:12px;padding:6px 14px;" onclick="event.stopPropagation();npModifica('+r._piattoIdx+')">&#9998; Modifica</button>':'<span></span>')
-      +'<button class="print-btn" style="font-size:12px;padding:6px 14px;" onclick="event.stopPropagation();printPiatto('+r._piattoIdx+')">&#128438; Stampa / PDF</button>'
+      +'<button class="print-btn" style="font-size:12px;padding:6px 14px;" onclick="event.stopPropagation();printPiatto('+r._piattoIdx+')">&#128424;&#65039; Stampa / PDF</button>'
       +'</div>';
   }
 
@@ -10530,7 +10530,7 @@ function cambiaPasswordApp(){
     </div>
     <div class="modal-btns">
       <button class="btn-danger" id="sm-btn-elimina" onclick="eliminaSemilavorato()" style="display:none;">Elimina</button>
-      <button class="btn-secondary" id="sm-print-btn" onclick="printSemilavorato(parseInt(document.getElementById(&quot;semi-modal-idx&quot;).value))" style="display:none;">&#128438; Stampa / PDF</button>
+      <button class="btn-secondary" id="sm-print-btn" onclick="printSemilavorato(parseInt(document.getElementById(&quot;semi-modal-idx&quot;).value))" style="display:none;">&#128424;&#65039; Stampa / PDF</button>
       <button class="btn-secondary" onclick="closeSemiModal()">Annulla</button>
       <button class="btn-primary" onclick="salvaSemilavorato()">&#10003; Salva</button>
     </div>
@@ -10672,7 +10672,7 @@ function cambiaPasswordApp(){
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn-danger" style="padding:6px 12px;font-size:12px;" onclick="deleteSavedRicetta()">&#128465; Elimina</button>
         <button class="btn-secondary" id="btn-modifica-ricetta" onclick="modificaRicetta()">&#9998; Modifica</button>
-        <button class="btn-primary" onclick="printRicetta()">&#128438; Apri per stampa / PDF</button>
+        <button class="btn-primary" onclick="printRicetta()">&#128424;&#65039; Apri per stampa / PDF</button>
         <button class="btn-secondary" onclick="document.getElementById('print-modal').classList.remove('open')">&#10005;</button>
       </div>
     </div>
