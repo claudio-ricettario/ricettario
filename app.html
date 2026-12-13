@@ -885,6 +885,7 @@ textarea{resize:vertical;min-height:60px;}
           <th style="text-align:center;padding:6px;">Coeff.</th>
           <th style="text-align:right;padding:6px;">Porzioni</th>
           <th style="text-align:right;padding:6px;">Unit. pond.</th>
+          <th style="text-align:right;padding:6px;" title="Prezzo netto − materie prime − quota costi fissi, per porzione">Margine/porz.</th>
         </tr></thead>
         <tbody id="gest-piatti-tbody"></tbody>
         <tfoot><tr style="font-weight:600;border-top:2px solid #e0ded8;">
@@ -3155,9 +3156,15 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo,totNetMP){
 
 /* righe "porzioni vendute" raggruppate per categoria (collassabili) */
 var _GEST_CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+/* costo materie prime NETTO per porzione (indipendente dal toggle IVA) */
+function _mpNettoPorzione(p){
+  var sv=ivaOn;ivaOn=false;
+  var v=0;try{v=calcolaFoodCostPiatto(p);}catch(e){}
+  ivaOn=sv;return v;
+}
 function _gestPiattiRowsHtml(gVendite){
   var items=piatti.reduce(function(a,p,i){if(p.nelMenu)a.push({p:p,i:i});return a;},[]);
-  if(!items.length) return '<tr><td colspan="4" style="text-align:center;color:#aaa;padding:12px;font-size:13px;">Nessun piatto nel menu. Attiva ★ nel tab Piatti.</td></tr>';
+  if(!items.length) return '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:12px;font-size:13px;">Nessun piatto nel menu. Attiva ★ nel tab Piatti.</td></tr>';
   var by={};
   items.forEach(function(it){var c=it.p.categoria||'Altro';(by[c]=by[c]||[]).push(it);});
   var cats=Object.keys(by).sort(function(a,b){
@@ -3169,14 +3176,16 @@ function _gestPiattiRowsHtml(gVendite){
     var tot=by[c].reduce(function(s,it){return s+(parseFloat(gVendite[it.p.nome])||0);},0);
     h+='<tr class="gest-cat-hd" data-cat="'+ci+'" onclick="gestToggleCat('+ci+')" style="cursor:pointer;background:#faf9f6;border-top:1px solid #e5e2d9;">'
       +'<td colspan="2" style="padding:7px 6px;font-weight:700;font-size:12px;color:#b8722a;text-transform:uppercase;letter-spacing:.06em;"><span id="gest-chev-'+ci+'" style="display:inline-block;width:12px;">&#9656;</span> '+c+' <span style="font-weight:400;color:#aaa;">('+by[c].length+')</span></td>'
-      +'<td colspan="2" style="padding:7px 6px;text-align:right;font-size:12px;color:#888;" id="gest-cat-tot-'+ci+'" data-cat="'+ci+'">'+tot+' porz.</td></tr>';
+      +'<td colspan="3" style="padding:7px 6px;text-align:right;font-size:12px;color:#888;" id="gest-cat-tot-'+ci+'" data-cat="'+ci+'">'+tot+' porz.</td></tr>';
     by[c].forEach(function(it){
       var p=it.p,i=it.i,porz=gVendite[p.nome]||0,coeff=p.coefficiente||1;
+      var pvN=(p.prezzoVendita||0)/1.10, mpN=_mpNettoPorzione(p);
       h+='<tr class="gest-cat-row gest-cat-'+ci+'" style="display:none;">'
         +'<td style="padding:5px 6px 5px 20px;">'+p.nome+'</td>'
-        +'<td style="text-align:center;padding:5px 6px;">'+coeff+'</td>'
-        +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="'+porz+'" data-idx="'+i+'" data-cat="'+ci+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
+        +'<td style="text-align:center;padding:5px 6px;"><input type="number" min="1" max="10" step="1" value="'+coeff+'" id="gest-coeff-'+i+'" data-cidx="'+i+'" oninput="gestioneUpdateUnitePond()" style="width:48px;text-align:center;border:1px solid #d0cec8;border-radius:4px;padding:3px 4px;font-size:13px;"></td>'
+        +'<td style="text-align:right;padding:5px 6px;"><input type="number" min="0" step="1" value="'+porz+'" data-idx="'+i+'" data-cat="'+ci+'" data-pvn="'+pvN.toFixed(4)+'" data-mp="'+mpN.toFixed(4)+'" onchange="gestioneUpdateUnitePond()" style="width:70px;text-align:right;border:1px solid #d0cec8;border-radius:4px;padding:3px 6px;font-size:13px;"></td>'
         +'<td style="text-align:right;padding:5px 6px;" id="gest-up-'+i+'">'+(parseFloat(porz)*coeff).toFixed(1)+'</td>'
+        +'<td style="text-align:right;padding:5px 6px;font-weight:600;" id="gest-mg-'+i+'">-</td>'
         +'</tr>';
     });
   });
@@ -3298,13 +3307,31 @@ function gestioneUpdateUnitePond(){
   document.querySelectorAll('#gest-fissi-list > div').forEach(function(row){
     totCostiFissi+=parseFloat(row.querySelectorAll('input')[1].value)||0;
   });
-  document.querySelectorAll('#gest-piatti-tbody input').forEach(function(inp){
+  function _coeffRiga(idx){
+    var ci=document.getElementById('gest-coeff-'+idx);
+    var v=ci?parseInt(ci.value):NaN;
+    return (v>=1&&v<=10)?v:((piatti[idx]&&piatti[idx].coefficiente)||1);
+  }
+  document.querySelectorAll('#gest-piatti-tbody input[data-idx]').forEach(function(inp){
     var idx=parseInt(inp.dataset.idx);
     var porz=parseFloat(inp.value)||0;
-    var coeff=(piatti[idx]&&piatti[idx].coefficiente)||1;
+    var coeff=_coeffRiga(idx);
     var up=porz*coeff;totUp+=up;
     var cell=document.getElementById('gest-up-'+idx);
     if(cell)cell.textContent=up.toFixed(1);
+  });
+  /* margine dopo costi fissi per porzione (netto IVA), con i coefficienti correnti */
+  var _cpuNow=totUp>0?totCostiFissi/totUp:0;
+  document.querySelectorAll('#gest-piatti-tbody input[data-idx]').forEach(function(inp){
+    var idx=parseInt(inp.dataset.idx);
+    var mg=document.getElementById('gest-mg-'+idx);
+    if(!mg)return;
+    var pvN=parseFloat(inp.dataset.pvn)||0, mp=parseFloat(inp.dataset.mp)||0;
+    if(!(pvN>0)||!(totUp>0)){mg.textContent='-';mg.style.color='#bbb';return;}
+    var m=pvN-mp-_cpuNow*_coeffRiga(idx);
+    var pct=m/pvN*100;
+    mg.textContent=eur(m);
+    mg.style.color=pct>=15?'#2d7d46':pct>=5?'#b45309':'#c0392b';
   });
   /* totale porzioni per categoria nelle intestazioni */
   var _ct={};
@@ -3334,11 +3361,19 @@ function _raccogliDatiGestione(){
     if(nome||importo>0)costiVariabili.push({nome:nome,importo:importo});
   });
   var vendite={};
-  document.querySelectorAll('#gest-piatti-tbody input').forEach(function(inp){
+  document.querySelectorAll('#gest-piatti-tbody input[data-idx]').forEach(function(inp){
     var idx=parseInt(inp.dataset.idx);
     var porz=parseFloat(inp.value)||0;
     if(porz>0&&piatti[idx])vendite[piatti[idx].nome]=porz;
   });
+  /* coefficienti rivisti dalla tabella: si salvano nel piatto */
+  var _coeffChanged=false;
+  document.querySelectorAll('#gest-piatti-tbody input[data-cidx]').forEach(function(ci){
+    var idx=parseInt(ci.dataset.cidx);
+    var v=parseInt(ci.value);
+    if(piatti[idx]&&v>=1&&v<=10&&piatti[idx].coefficiente!==v){piatti[idx].coefficiente=v;_coeffChanged=true;}
+  });
+  if(_coeffChanged)savePiatti();
   localStorage.setItem('rc_gestione',JSON.stringify({
     periodo:document.getElementById('gest-periodo').value.trim(),
     scontrinoMedio:parseFloat(document.getElementById('gest-scontrino').value)||0,
@@ -3865,6 +3900,7 @@ function renderGuida(){
       +'<li>Inserisci l\'etichetta del periodo (es. "Luglio 2026").</li>'
       +'<li>Aggiungi <strong>costi fissi</strong> (affitto, stipendi, ammortamenti…) e <strong>costi variabili</strong> (materie prime, beverage…) con nome e importo IVA inclusa. Il pulsante <strong>&#128203; Carica voci standard</strong> inserisce l\'elenco già pronto (senza duplicare quelle presenti): compili solo gli importi e togli con × quelle che non ti servono. <strong>+ Voce libera</strong> aggiunge una riga a piacere.</li>'
       +'<li>Le porzioni vendute sono raggruppate per categoria: clicca l\'intestazione per aprirla.</li>'
+      +'<li><strong>Revisione dei coefficienti:</strong> in ogni riga il coefficiente (1-10) si modifica direttamente e la colonna <strong>Margine/porz.</strong> (prezzo netto − materie prime − quota costi fissi) si aggiorna subito, in verde/ambra/rosso. I nuovi coefficienti vengono salvati nei piatti quando clicchi Salva.</li>'
       +'<li>Inserisci lo <strong>scontrino medio</strong> e i <strong>coperti del periodo</strong>.</li>'
       +'<li>Per ogni piatto nel menu, inserisci le <strong>porzioni vendute</strong>.</li>'
       +'<li>Clicca <strong>Salva</strong>.</li>'
