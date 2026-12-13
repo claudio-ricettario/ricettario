@@ -862,13 +862,15 @@ textarea{resize:vertical;min-height:60px;}
       <div style="font-size:12px;color:#999;margin-bottom:4px;">Affitto, utenze, mutuo, assicurazioni, tasse, consulenti, personale t.ind., ammortamenti&hellip;</div>
       <div style="font-size:11px;color:#bbb;margin-bottom:8px;">Inserisci importi mensili IVA esclusa. Per il personale inserisci il costo aziendale totale (netto + contributi). Se non hai fattura (es. compensi in nero) inserisci il totale pagato.</div>
       <div id="gest-fissi-list"></div>
-      <button class="btn-sm" onclick="gestioneAddVoceFissa()" style="margin-top:6px;">+ Aggiungi voce fissa</button>
+      <button class="btn-sm" onclick="gestioneAddVoceFissa()" style="margin-top:6px;">+ Voce libera</button>
+      <button class="btn-sm" onclick="gestioneCaricaStandard('fissi')" style="margin-top:6px;margin-left:6px;">&#128203; Carica voci standard</button>
       <div style="margin-top:8px;font-size:13px;">Totale costi fissi: <strong id="gest-fissi-tot">&euro; 0,00</strong></div>
       <div class="section-label" style="margin:20px 0 6px;">Costi variabili</div>
       <div style="font-size:12px;color:#999;margin-bottom:4px;">Mat. prime e beverage, personale a chiamata, pulizie, lavanderia, commissioni POS&hellip;</div>
       <div style="font-size:11px;color:#bbb;margin-bottom:8px;">Stessa logica: importi medi mensili IVA esclusa (o lordi se senza fattura).</div>
       <div id="gest-variabili-list"></div>
-      <button class="btn-sm" onclick="gestioneAddVoceVariabile()" style="margin-top:6px;">+ Aggiungi voce variabile</button>
+      <button class="btn-sm" onclick="gestioneAddVoceVariabile()" style="margin-top:6px;">+ Voce libera</button>
+      <button class="btn-sm" onclick="gestioneCaricaStandard('variabili')" style="margin-top:6px;margin-left:6px;">&#128203; Carica voci standard</button>
       <div style="margin-top:8px;font-size:13px;">Totale costi variabili: <strong id="gest-variabili-tot">&euro; 0,00</strong></div>
       <div style="background:#f5f4f0;border-radius:10px;padding:16px;margin:20px 0 0;">
         <div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;">Riepilogo &amp; Break-even point</div>
@@ -3095,6 +3097,25 @@ function gestioneCreaRigaVoce(nome,importo,updateFn){
   return div;
 }
 
+var _GEST_STD={
+  fissi:['Affitto','Stipendi e contributi','Utenze (luce, gas, acqua)','Assicurazioni','Commercialista','Leasing / ammortamenti','Canoni e abbonamenti (software, POS, musica/SIAE)','Manutenzioni','Tasse e tributi (TARI, ecc.)'],
+  variabili:['Materie prime food','Beverage','Imballaggi e monouso','Commissioni POS','Pulizie e lavanderia','Detersivi e materiale di consumo','Personale extra a chiamata']
+};
+/* aggiunge le voci standard mancanti (a 0 €), senza duplicare quelle già presenti */
+function gestioneCaricaStandard(tipo){
+  var listId=tipo==='fissi'?'gest-fissi-list':'gest-variabili-list';
+  var fn=tipo==='fissi'?'gestioneUpdateCostiFissi':'gestioneUpdateCostiVariabili';
+  var list=document.getElementById(listId);
+  var presenti=[].map.call(list.querySelectorAll('input[type=text]'),function(i){return i.value.trim().toLowerCase();});
+  var n=0;
+  _GEST_STD[tipo].forEach(function(nome){
+    if(presenti.indexOf(nome.toLowerCase())>=0)return;
+    list.appendChild(gestioneCreaRigaVoce(nome,'',fn));n++;
+  });
+  if(!n)alert('Le voci standard sono già tutte presenti.');
+  window[fn]();
+}
+
 function gestioneAddVoceFissa(){
   document.getElementById('gest-fissi-list').appendChild(gestioneCreaRigaVoce('','','gestioneUpdateCostiFissi'));
 }
@@ -3704,7 +3725,8 @@ function renderGuida(){
       +'<h4>Come compilare il periodo</h4>'
       +'<ol>'
       +'<li>Inserisci l\'etichetta del periodo (es. "Luglio 2026").</li>'
-      +'<li>Aggiungi <strong>costi fissi</strong> (affitto, stipendi, ammortamenti…) e <strong>costi variabili</strong> (materie prime, beverage…) con nome e importo IVA inclusa.</li>'
+      +'<li>Aggiungi <strong>costi fissi</strong> (affitto, stipendi, ammortamenti…) e <strong>costi variabili</strong> (materie prime, beverage…) con nome e importo IVA inclusa. Il pulsante <strong>&#128203; Carica voci standard</strong> inserisce l\'elenco già pronto (senza duplicare quelle presenti): compili solo gli importi e togli con × quelle che non ti servono. <strong>+ Voce libera</strong> aggiunge una riga a piacere.</li>'
+      +'<li>Le porzioni vendute sono raggruppate per categoria: clicca l\'intestazione per aprirla.</li>'
       +'<li>Inserisci lo <strong>scontrino medio</strong> e i <strong>coperti del periodo</strong>.</li>'
       +'<li>Per ogni piatto nel menu, inserisci le <strong>porzioni vendute</strong>.</li>'
       +'<li>Clicca <strong>Salva</strong>.</li>'
