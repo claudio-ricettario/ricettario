@@ -3845,13 +3845,27 @@ function renderGuida(){
       +'<p>La lista funziona a <strong>fisarmonica</strong>: clicca su un semilavorato per aprire il dettaglio; cliccarne un altro chiude automaticamente quello precedente. Clicca di nuovo lo stesso per chiuderlo.</p>'
       +'<h4>&#128438; Stampa / PDF con quantità</h4>'
       +'<p>In fondo al dettaglio di ogni semilavorato trovi il pulsante <strong>&#128438; Stampa / PDF</strong>. Prima di generare la scheda, l\'app chiede <em>quanti kg (o litri, pezzi…) vuoi produrre</em> — inserisci la quantità desiderata e le dosi vengono moltiplicate automaticamente. La scheda riporta la resa effettiva e, se diversa dalla base, anche il moltiplicatore applicato. Utile per scalare la ricetta senza calcoli manuali.</p>'
-      +'<h4>Coefficiente di complessità (1&#x2013;10)</h4>'
-      +'<p>Misura l\'impegno attivo (tempo uomo + attrezzatura occupata). <strong>NON</strong> include cotture passive.</p>'
+      +'<h4>Coefficiente di complessità (0,1&#x2013;10, anche decimale)</h4>'
+      +'<p>Misura l\'impegno attivo (tempo uomo + attrezzatura occupata). <strong>NON</strong> include cotture passive. Vale per semilavorati e piatti finiti, e serve a ripartire i costi fissi: più il coefficiente è alto, più costi fissi si porta dietro ogni porzione.</p>'
       +'<table><tr><th>Fascia</th><th>Significato</th></tr>'
+      +'<tr><td>0,1&#x2013;0,9 Minimo</td><td>Quasi nessun lavoro: si apre, si versa, si serve (bibite, caffè, birra, vino a bicchiere)</td></tr>'
       +'<tr><td>1&#x2013;3 Semplice</td><td>Poca tecnica, pochi passaggi, nessuna attrezzatura dedicata</td></tr>'
       +'<tr><td>4&#x2013;6 Medio</td><td>Tecnica standard, più lavorazioni, attrezzatura standard</td></tr>'
       +'<tr><td>7&#x2013;10 Complesso</td><td>Alta tecnica, molti componenti, attrezzatura dedicata</td></tr>'
       +'</table>'
+      +'<h4>Esempi</h4>'
+      +'<table><tr><th>Prodotto</th><th>Coefficiente</th><th>Perché</th></tr>'
+      +'<tr><td>Acqua, bibite in lattina</td><td>0,1</td><td>Si prende dal frigo e si porta</td></tr>'
+      +'<tr><td>Caffè, birra alla spina, vino a bicchiere</td><td>0,3</td><td>Pochi secondi di lavoro, un po\' di attrezzatura</td></tr>'
+      +'<tr><td>Cioccolata calda, caffè corretto</td><td>0,5</td><td>Una piccola preparazione</td></tr>'
+      +'<tr><td>Contorno già pronto (patate al forno, crauti)</td><td>1</td><td>Si scalda e si impiatta</td></tr>'
+      +'<tr><td>Antipasto freddo, dolce semplice</td><td>2</td><td>Impiattamento curato, poche lavorazioni</td></tr>'
+      +'<tr><td>Piatto con ragù già pronto</td><td>2,5</td><td>Il ragù cuoce a lungo ma il lavoro attivo è poco</td></tr>'
+      +'<tr><td>Canederli, gnocchi fatti a mano</td><td>3</td><td>Impasto, formatura e cottura a porzione</td></tr>'
+      +'<tr><td>Piatto con più preparazioni e salse</td><td>4</td><td>Più componenti da preparare e assemblare</td></tr>'
+      +'</table>'
+      +'<div class="gtip">Ragiona per confronto: scegli un piatto semplice come riferimento (1) e valuta gli altri rispetto a quello. Una domanda utile: <em>quanti minuti di lavoro attivo servono per una porzione?</em> Piatti con minuti simili devono avere lo stesso coefficiente.</div>'
+      +'<div class="gnote">Si può modificare anche in blocco da <strong>Costi di gestione → Porzioni vendute</strong>: il margine per porzione si aggiorna subito. Un coefficiente più alto non aumenta i costi totali del locale, li sposta solo sui piatti più impegnativi.</div>'
       +'<h4>Shelf life default (HACCP)</h4>'
       +'<table><tr><th>Prodotto</th><th>Frigo &lt;4°C</th><th>Sottovuoto &lt;4°C</th><th>Congelato &lt;−18°C</th></tr>'
       +'<tr><td>Sughi di carne</td><td>4 gg</td><td>10 gg</td><td>90 gg</td></tr>'
@@ -3889,7 +3903,7 @@ function renderGuida(){
       +'<li>Inserisci nome e <strong>descrizione breve</strong> (max 120 caratteri — appare nel menu digitale).</li>'
       +'<li>Scegli categoria, numero di porzioni e prezzo di vendita IVA inclusa.</li>'
       +'<li>Aggiungi i componenti: materie prime e/o semilavorati con grammature.</li>'
-      +'<li>Imposta il coefficiente di complessità del piatto.</li>'
+      +'<li>Imposta il coefficiente di complessità del piatto (da 0,1 a 10, anche con decimali: vedi la tabella con gli esempi nella sezione Semilavorati).</li>'
       +'<li>Salva — il food cost viene calcolato automaticamente.</li>'
       +'</ol>'
       +'<h4>● Attivo / ○ Archivio — Stato nel menu</h4>'
@@ -10404,7 +10418,7 @@ function cambiaPasswordApp(){
       <div class="form-row"><label>Tempo prep. (min)</label>
         <input type="number" id="sm-tempo" placeholder="es. 45" min="0" style="width:100%;text-align:left;"/>
       </div>
-      <div class="form-row"><label>Coefficiente complessità (1-10)</label>
+      <div class="form-row"><label>Coefficiente complessità (0,1-10)</label>
         <input type="number" id="sm-coeff" value="1" min="0.1" max="10" step="0.1" style="width:100%;text-align:left;" title="0,1 = bibita/caffè, 1 = semplice, 10 = alta complessità tecnica/tempo uomo"/>
         <div style="font-size:11px;color:#888;margin-top:4px;line-height:1.5;">
           <span style="color:#2d7d46;font-weight:600;">1-3</span> Semplice &mdash; poca tecnica, pochi componenti, nessuna attrezzatura dedicata<br/>
