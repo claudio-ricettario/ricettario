@@ -139,25 +139,6 @@
       "tracce": []
     },
     {
-      "nome": "Brasato di Manzo",
-      "descrizione": "Con Valpolicella",
-      "notaCliente": "",
-      "tags": [
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Secondi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 12.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Anidride solforosa e solfiti",
-        "Sedano"
-      ],
-      "tracce": []
-    },
-    {
       "nome": "Caffè Moka",
       "descrizione": "Con selezione ILLY",
       "notaCliente": "",
@@ -186,52 +167,6 @@
       "tracce": []
     },
     {
-      "nome": "Canederli agli spinaci Al Burro fuso",
-      "descrizione": "Con burro della Lessinia",
-      "notaCliente": "",
-      "tags": [],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 9.4,
-      "tipoBeverage": false,
-      "surgelato": true,
-      "allergeni": [
-        "Latte e lattosio",
-        "Uova",
-        "Glutine"
-      ],
-      "tracce": [
-        "Soia"
-      ]
-    },
-    {
-      "nome": "Canederli ai Funghi e burro fuso",
-      "descrizione": "Nuova proposta da provare con funghi porcini",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Novità",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 10.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Glutine",
-        "Uova",
-        "Latte e lattosio"
-      ],
-      "tracce": [
-        "Soia",
-        "Frutta a guscio",
-        "Sesamo"
-      ]
-    },
-    {
       "nome": "Canederli di Monte Veronese al burro fuso",
       "descrizione": "Tipico in sudtirol ma con i nostri formaggi locali",
       "notaCliente": "",
@@ -256,26 +191,6 @@
       ]
     },
     {
-      "nome": "Cappucci rossi stufati",
-      "descrizione": "Con Cappucci Rossi del trentino",
-      "notaCliente": "",
-      "tags": [
-        "Vegano",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Contorni",
-      "sottocategoria": "",
-      "prezzoVendita": 3.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Anidride solforosa e solfiti",
-        "Sedano"
-      ],
-      "tracce": []
-    },
-    {
       "nome": "Cheesecake ai Frutti di Bosco",
       "descrizione": "Quando possiamo usiamo frutti di bosco della Lessinia",
       "notaCliente": "",
@@ -294,31 +209,6 @@
         "Uova"
       ],
       "tracce": [
-        "Senape"
-      ]
-    },
-    {
-      "nome": "CheeseCake cotta",
-      "descrizione": "Con ricotta della Lessinia",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Novità",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 4.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Glutine",
-        "Latte e lattosio",
-        "Uova"
-      ],
-      "tracce": [
-        "Soia",
         "Senape"
       ]
     },
@@ -390,25 +280,6 @@
       "allergeni": [
         "Sedano",
         "Anidride solforosa e solfiti"
-      ],
-      "tracce": []
-    },
-    {
-      "nome": "Crema di Zucca",
-      "descrizione": "",
-      "notaCliente": "",
-      "tags": [
-        "Vegano",
-        "Novità"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 7.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Sedano"
       ],
       "tracce": []
     },
@@ -527,31 +398,6 @@
       ]
     },
     {
-      "nome": "Gnocchi di patate al Ragu'",
-      "descrizione": "Gnocchi di patate fatti in casa con il nostro ragù con carne allevata in Lessinia",
-      "notaCliente": "",
-      "tags": [
-        "Novità",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 8.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Anidride solforosa e solfiti",
-        "Uova",
-        "Glutine",
-        "Sedano"
-      ],
-      "tracce": [
-        "Soia",
-        "Latte e lattosio"
-      ]
-    },
-    {
       "nome": "Goulash di manzo",
       "descrizione": "Leggermente piccante con carne allevata in Lessinia",
       "notaCliente": "",
@@ -618,30 +464,6 @@
       "tracce": []
     },
     {
-      "nome": "Lasagne al Ragù",
-      "descrizione": "lasagnetta con la ricetta della nonna",
-      "notaCliente": "",
-      "tags": [
-        "Più venduto"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 9.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Sedano",
-        "Anidride solforosa e solfiti",
-        "Latte e lattosio",
-        "Glutine",
-        "Uova"
-      ],
-      "tracce": [
-        "Soia"
-      ]
-    },
-    {
       "nome": "Le Polpette di Carne",
       "descrizione": "Con carni della lessinia e sugo al pomodoro",
       "notaCliente": "",
@@ -680,71 +502,6 @@
       "surgelato": false,
       "allergeni": [
         "Anidride solforosa e solfiti"
-      ],
-      "tracce": []
-    },
-    {
-      "nome": "Maccheroni al ragù di cortile",
-      "descrizione": "Con la ricetta della nonna",
-      "notaCliente": "",
-      "tags": [],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 10.4,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Glutine",
-        "Uova",
-        "Frutta a guscio",
-        "Sedano",
-        "Anidride solforosa e solfiti"
-      ],
-      "tracce": []
-    },
-    {
-      "nome": "MilleFoglie al piatto",
-      "descrizione": "Ottima in ogni stagione",
-      "notaCliente": "",
-      "tags": [
-        "Consigliato",
-        "Novità"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 6,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Glutine",
-        "Latte e lattosio",
-        "Uova",
-        "Frutta a guscio"
-      ],
-      "tracce": [
-        "Soia"
-      ]
-    },
-    {
-      "nome": "Millefoglie di patate",
-      "descrizione": "Con patate della truffa",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Contorni",
-      "sottocategoria": "",
-      "prezzoVendita": 4.4,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Latte e lattosio",
-        "Glutine",
-        "Senape"
       ],
       "tracce": []
     },
@@ -825,25 +582,6 @@
       "tipoBeverage": false,
       "surgelato": false,
       "allergeni": [],
-      "tracce": []
-    },
-    {
-      "nome": "Peperonata",
-      "descrizione": "Con peperoni misti",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Vegano"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Contorni",
-      "sottocategoria": "",
-      "prezzoVendita": 3.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Anidride solforosa e solfiti"
-      ],
       "tracce": []
     },
     {
@@ -959,27 +697,6 @@
       "tracce": []
     },
     {
-      "nome": "Risotto  alla zucca con Tastasal croccante",
-      "descrizione": "Con Riso Vialone Nano IGP  e Tastasal della Lessinia",
-      "notaCliente": "Minimo per 2 persone",
-      "tags": [
-        "Novità",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 10.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Anidride solforosa e solfiti",
-        "Sedano",
-        "Latte e lattosio"
-      ],
-      "tracce": []
-    },
-    {
       "nome": "Salumi e formaggi del territorio per 2 persone",
       "descrizione": "Selezione Bottega Valbusa con giardiniera e marmellata di nostra produzione",
       "notaCliente": "",
@@ -1021,29 +738,6 @@
       ],
       "tracce": [
         "Soia"
-      ]
-    },
-    {
-      "nome": "Semifreddo al Pino Mugo",
-      "descrizione": "Con la nostra grappa",
-      "notaCliente": "\"contiene alcool residuo\"",
-      "tags": [
-        "Novità",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 7.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Uova",
-        "Latte e lattosio",
-        "Soia"
-      ],
-      "tracce": [
-        "Frutta a guscio"
       ]
     },
     {
@@ -1092,67 +786,6 @@
       "allergeni": [
         "Anidride solforosa e solfiti"
       ],
-      "tracce": []
-    },
-    {
-      "nome": "Spaghetti al Ragù di funghi",
-      "descrizione": "Con funghi Porcini, possibili contaminazione crociata uova",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Vegano"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Primi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 8.9,
-      "tipoBeverage": false,
-      "surgelato": true,
-      "allergeni": [
-        "Glutine",
-        "Sedano",
-        "Anidride solforosa e solfiti"
-      ],
-      "tracce": [
-        "Soia",
-        "Senape"
-      ]
-    },
-    {
-      "nome": "Spezzatino di Cervo",
-      "descrizione": "Solo poche porzioni",
-      "notaCliente": "",
-      "tags": [
-        "Consigliato",
-        "Novità"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Secondi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 13.9,
-      "tipoBeverage": false,
-      "surgelato": true,
-      "allergeni": [
-        "Anidride solforosa e solfiti",
-        "Sedano"
-      ],
-      "tracce": []
-    },
-    {
-      "nome": "Stinco al forno a metà",
-      "descrizione": "Cotto delicatamente, da maiale Italiano",
-      "notaCliente": "",
-      "tags": [
-        "Consigliato",
-        "Del territorio"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Secondi piatti",
-      "sottocategoria": "",
-      "prezzoVendita": 12.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [],
       "tracce": []
     },
     {
@@ -1242,76 +875,6 @@
         "Soia",
         "Frutta a guscio"
       ]
-    },
-    {
-      "nome": "Torta di Mele",
-      "descrizione": "Un Classico",
-      "notaCliente": "",
-      "tags": [],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 4.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Glutine",
-        "Uova",
-        "Latte e lattosio"
-      ],
-      "tracce": [
-        "Soia"
-      ]
-    },
-    {
-      "nome": "Tortino al Cioccolato",
-      "descrizione": "Con Panna Montata",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Consigliato",
-        "Novità"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 5.9,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Soia",
-        "Latte e lattosio",
-        "Uova",
-        "Glutine"
-      ],
-      "tracce": [
-        "Frutta a guscio"
-      ]
-    },
-    {
-      "nome": "Tortino al Pistacchio",
-      "descrizione": "Con Panna Montata",
-      "notaCliente": "",
-      "tags": [
-        "Vegetariano",
-        "Più venduto",
-        "Consigliato",
-        "Novità"
-      ],
-      "pochePorzioni": false,
-      "categoria": "Dolci",
-      "sottocategoria": "",
-      "prezzoVendita": 7.4,
-      "tipoBeverage": false,
-      "surgelato": false,
-      "allergeni": [
-        "Uova",
-        "Soia",
-        "Latte e lattosio",
-        "Frutta a guscio",
-        "Glutine"
-      ],
-      "tracce": []
     },
     {
       "nome": "Trento Doc",
@@ -13558,7 +13121,7 @@
       "pax": 4,
       "prezzoVendita": 12.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13682,7 +13245,7 @@
       "pax": 4,
       "prezzoVendita": 9.4,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13735,7 +13298,7 @@
       "pax": 4,
       "prezzoVendita": 10.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13849,7 +13412,7 @@
       "pax": 10,
       "prezzoVendita": 3.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -13932,7 +13495,7 @@
       "pax": 8,
       "prezzoVendita": 4.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14113,7 +13676,7 @@
       "pax": 10,
       "prezzoVendita": 7.9,
       "coefficiente": 1,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14374,7 +13937,7 @@
       "pax": 10,
       "prezzoVendita": 8.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14542,7 +14105,7 @@
       "pax": 18,
       "prezzoVendita": 9.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14683,7 +14246,7 @@
       "pax": 8,
       "prezzoVendita": 10.4,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14725,7 +14288,7 @@
       "pax": 1,
       "prezzoVendita": 6,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -14786,7 +14349,7 @@
       "pax": 4,
       "prezzoVendita": 4.4,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15078,7 +14641,7 @@
       "pax": 10,
       "prezzoVendita": 3.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15335,7 +14898,7 @@
       "pax": 10,
       "prezzoVendita": 10.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15542,7 +15105,7 @@
       "pax": 2,
       "prezzoVendita": 7.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15668,7 +15231,7 @@
       "pax": 1,
       "prezzoVendita": 8.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15711,7 +15274,7 @@
       "pax": 10,
       "prezzoVendita": 13.9,
       "coefficiente": 3,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15745,7 +15308,7 @@
       "pax": 4,
       "prezzoVendita": 12.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15963,7 +15526,7 @@
       "pax": 1,
       "prezzoVendita": 4.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -15998,7 +15561,7 @@
       "pax": 4,
       "prezzoVendita": 5.9,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
@@ -16043,7 +15606,7 @@
       "pax": 4,
       "prezzoVendita": 7.4,
       "coefficiente": 2,
-      "nelMenu": true,
+      "nelMenu": false,
       "tipoBeverage": false,
       "foto": "",
       "steps": [
