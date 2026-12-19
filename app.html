@@ -611,7 +611,7 @@ textarea{resize:vertical;min-height:60px;}
         <div class="form-row"><label>Categoria</label>
           <select id="np-cat" onchange="npCatChange(this.value)">
             <option>Antipasti</option><option selected>Primi piatti</option><option>Secondi piatti</option>
-            <option>Contorni</option><option>Dolci</option>
+            <option>Contorni</option><option value="Pizza">&#127829; Pizza</option><option>Dolci</option>
             <option value="Caffetteria">&#9749; Caffetteria</option>
             <option value="Grappe e Amari">&#129347; Grappe e Amari</option>
             <option value="Birre">&#127866; Birre</option>
@@ -976,6 +976,7 @@ textarea{resize:vertical;min-height:60px;}
             <option value="Primi piatti">Primi piatti</option>
             <option value="Secondi piatti">Secondi piatti</option>
             <option value="Contorni">Contorni</option>
+            <option value="Pizza">Pizza</option>
             <option value="Dolci">Dolci</option>
             <option value="Caffetteria">Caffetteria</option>
             <option value="Grappe e Amari">Grappe e Amari</option>
@@ -2822,7 +2823,7 @@ function fcPopulateSelector(){
   if(!acc)return;
   var searchEl=document.getElementById('fc-piatto-search');
   var q=searchEl?searchEl.value.trim().toLowerCase():'';
-  var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+  var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
   var bycat={};
   piatti.forEach(function(p,i){
     if(q&&p.nome.toLowerCase().indexOf(q)<0)return;
@@ -3169,7 +3170,7 @@ function renderFoodCostVero(p,totPrimario,pax,ricavo,totNetMP){
 }
 
 /* righe "porzioni vendute" raggruppate per categoria (collassabili) */
-var _GEST_CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+var _GEST_CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
 /* coefficiente di complessità: decimale da 0,1 a 10 (una cifra decimale) */
 function _parseCoeff(v){
   var n=parseFloat(String(v).replace(',','.'));
@@ -3939,6 +3940,9 @@ function renderGuida(){
       +'<li>Se non c\'è nessun piatto nella categoria, il banner non appare.</li>'
       +'</ul>'
       +'<div class="gtip">Metti un solo piatto alla volta in "Perché no!" — solo il primo viene mostrato nel banner. Per cambiarlo basta riordinare i piatti nella categoria.</div>'
+      +'<h4>🍕 Categoria "Pizza"</h4>'
+      +'<p>Categoria dedicata, posizionata dopo i Contorni. Sottocategorie nell\'ordine: <strong>Speciali, Bianche, Tradizionali</strong>. Nel PDF ha una <strong>pagina tutta sua</strong> (cornice ambra, sottocategorie come titoletti) con in fondo la frase "Aggiunte da 1 a 5 euro… la sostituzione di un ingrediente viene conteggiata come aggiunta". La stessa frase compare nel menu digitale. La nota del coperto sulle "variazioni o sostituzioni" esclude le pizze.</p>'
+      +'<div class="gtip">Per aggiungere una sottocategoria basta inserirla nella lista PIZZA_SUBS nel codice. L\'impasto conviene gestirlo come semilavorato.</div>'
       +'<h4>🍽 Card Fuori Menù</h4>'
       +'<p>Spuntando <strong>Fuori menù</strong> su uno o più piatti, nel menu online appare automaticamente una card speciale — bordo ambra, visibile subito all\'apertura — con nome, descrizione, allergeni e prezzo di ogni piatto selezionato.</p>'
       +'<p>Usala per le proposte del giorno, i piatti stagionali o qualsiasi specialità che vuoi mettere in evidenza. Puoi aggiungerla e toglierla in qualsiasi momento: basta spuntare/deselezionare il tag e fare Pubblica.</p>'
@@ -4775,7 +4779,7 @@ function _renderMenuModalBody(){
   document.getElementById('menu-modal-body').innerHTML=html;
 }
 
-var _SEZIONI_DEFAULT=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+var _SEZIONI_DEFAULT=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
 function _menuAddVoce(tipo){
   var m=window._menuEdit.data;
   if(tipo==='sezione'){
@@ -6420,6 +6424,7 @@ function pubblicaDatiPubblici(){
       tags:p.tags||[],
       pochePorzioni:p.pochePorzioni||false,
       categoria:p.categoria||'',
+      sottocategoria:p.sottocategoria||'',
       prezzoVendita:p.prezzoVendita||0,
       tipoBeverage:p.tipoBeverage||false,
       surgelato:piattoContineSurgelati(p)||false,
@@ -7745,6 +7750,7 @@ var CAT_ICONS={
   'Primi piatti':'&#127858;',
   'Secondi piatti':'&#129385;',
   'Contorni':'&#129367;',
+  'Pizza':'&#127829;',
   'Dolci':'&#127856;',
   'Caffetteria':'&#9749;',
   'Grappe e Amari':'&#129347;',
@@ -7755,7 +7761,7 @@ var CAT_ICONS={
   'Perché no!':'&#129335;',
   'Altro':'&#127869;'
 };
-var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
 var homeExpanded={};   /* cat -> bool */
 var homeSubExp={};     /* cat+sub -> bool */
 
@@ -8081,11 +8087,14 @@ function nrClearFoto(){
 }
 
 /* ===== SOTTOCATEGORIA DINAMICA ===== */
+/* sottocategorie della Pizza, nell'ordine in cui compaiono nel menu: per aggiungerne basta una voce qui */
+var PIZZA_SUBS=['Speciali','Bianche','Tradizionali'];
 var SOTTOCAT_MAP={
   'Antipasti':['Carne','Pesce','Vegetariano','Vegano'],
   'Primi piatti':['Carne','Pesce','Vegetariano','Vegano'],
   'Secondi piatti':['Carne','Pesce','Vegetariano','Vegano'],
   'Contorni':['Vegetariano','Vegano'],
+  'Pizza':PIZZA_SUBS,
   'Dolci':['Vegetariano','Vegano'],
   'Vino':['Bollicine','Bianchi','Rossi','Dolce','Della casa'],
   'Altro':['Carne','Pesce','Vegetariano','Vegano']
@@ -8156,7 +8165,7 @@ function renderRicetteSalvate(){
   }
 
   /* group by categoria */
-  var CATS=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
+  var CATS=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Perché no!','Altro'];
   var grouped={};
   filtered.forEach(function(r,origIdx){
     var cat=r.categoria||'Altro';
@@ -8745,7 +8754,7 @@ function piattoContineSurgelati(p){
 }
 
 function printMenuCompleto(){
-  var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Altro']; // 'Perché no!' excluded from PDF intentionally
+  var CAT_ORDER=['Antipasti','Primi piatti','Secondi piatti','Contorni','Pizza','Dolci','Caffetteria','Grappe e Amari','Birre','Vino della casa','Bevande','Cantina','Altro']; // 'Perché no!' excluded from PDF intentionally
   var ALLERG_LIST=[
     ['Cereali con glutine','grano, segale, orzo, avena, farro, kamut e i loro prodotti derivati'],
     ['Crostacei','e prodotti a base di crostacei'],
@@ -8802,7 +8811,7 @@ function printMenuCompleto(){
   var PAGE3=['Dolci'];
   var PAGE4=['Cantina'];
   // categorie non assegnate a nessuna pagina → finiscono in pagina 1
-  var knownPages=PAGE1.concat(PAGE2).concat(PAGE3).concat(PAGE4).concat(['Perché no!']);
+  var knownPages=PAGE1.concat(PAGE2).concat(PAGE3).concat(PAGE4).concat(['Perché no!','Pizza']);
   cats.forEach(function(c){if(knownPages.indexOf(c)<0) PAGE1.push(c);});
 
   var p1cats=PAGE1.filter(function(c){return grouped[c]&&grouped[c].length;});
@@ -8912,7 +8921,7 @@ function printMenuCompleto(){
     var qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data='+encodeURIComponent('https://www.miseenplacepro.it/menu.html');
     html+='<div style="column-span:all;margin-top:14pt;padding-top:8pt;border-top:1px solid #e0d0bc;">'
       +'<div style="font-size:7.5pt;color:#999;font-style:italic;text-align:center;margin-bottom:7pt;line-height:1.6;">'
-      +'Coperto €'+coperto.toFixed(2).replace('.',',')+' &nbsp;·&nbsp; Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni.<br>Per allergie e intolleranze il personale è a vostra disposizione.'
+      +'Coperto €'+coperto.toFixed(2).replace('.',',')+' &nbsp;·&nbsp; Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni (escluse le pizze).<br>Per allergie e intolleranze il personale è a vostra disposizione.'
       +'</div>'
       +'<div style="display:flex;align-items:center;justify-content:center;gap:10pt;">'
       +'<div style="text-align:center;">'
@@ -8923,6 +8932,27 @@ function printMenuCompleto(){
       +'</div>'
       +'</div>'
       +'</div></div>';
+  }
+
+  /* ══ PAGINA PIZZA — pagina dedicata, sottocategorie nell'ordine di PIZZA_SUBS ══ */
+  if(grouped['Pizza']&&grouped['Pizza'].length){
+    var pzGroups={},pzOrder=[];
+    grouped['Pizza'].forEach(function(p){
+      var s=p.sottocategoria||'';
+      if(!pzGroups[s]){pzGroups[s]=[];}
+      pzGroups[s].push(p);
+    });
+    pzOrder=PIZZA_SUBS.filter(function(s){return pzGroups[s];})
+      .concat(Object.keys(pzGroups).filter(function(s){return s&&PIZZA_SUBS.indexOf(s)<0;}))
+      .concat(pzGroups['']?['']:[]);
+    html+='<div class="page page-centered">'+headerHtml+'<div class="dolci-body"><div class="dolci-frame">';
+    html+='<div class="dolci-cat-title">Pizza</div>';
+    pzOrder.forEach(function(s,i){
+      if(s) html+='<div style="font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:'+AMBRA+';text-align:center;margin:'+(i?'14pt':'2pt')+' 0 8pt;">'+esc(s)+'</div>';
+      pzGroups[s].forEach(function(p){html+=renderDish(p);});
+    });
+    html+='<div class="dolci-frase">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente.<br>La sostituzione di un ingrediente viene conteggiata come aggiunta.</div>';
+    html+='</div></div></div>';
   }
 
   /* ══ PAGINA 2 — Bevande ══ */
@@ -10178,6 +10208,8 @@ function npCatChange(val){
     ?['','Bolle','Bianchi','Rossi','Dolci']
     :val==='Vino della casa'
     ?['','Bianco','Rosso','Rosato','Bollicine']
+    :val==='Pizza'
+    ?[''].concat(PIZZA_SUBS)
     :['','Carne','Pesce','Vegetariano','Vegano'];
   sel.innerHTML=opts.map(function(o){return '<option value="'+o+'">'+(o||'-- nessuna --')+'</option>';}).join('');
   if(opts.indexOf(cur)>=0)sel.value=cur;
@@ -10606,7 +10638,7 @@ function cambiaPasswordApp(){
       <div class="form-row"><label>Categoria</label>
         <select id="pm2-cat">
           <option>Antipasti</option><option>Primi piatti</option><option>Secondi piatti</option>
-          <option>Contorni</option><option>Dolci</option>
+          <option>Contorni</option><option value="Pizza">&#127829; Pizza</option><option>Dolci</option>
           <option value="Caffetteria">&#9749; Caffetteria</option>
           <option value="Grappe e Amari">&#129347; Grappe e Amari</option>
           <option value="Birre">&#127866; Birre</option>

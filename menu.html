@@ -139,6 +139,7 @@ var CAT_ORDER=[
   {key:'Primi piatti',     icon:'🍝'},
   {key:'Secondi piatti',   icon:'🍖'},
   {key:'Contorni',         icon:'🥦'},
+  {key:'Pizza',            icon:'🍕'},
   {key:'Dolci',            icon:'🍮'},
   {key:'Caffetteria',      icon:'☕'},
   {key:'Grappe e Amari',   icon:'🥃'},
@@ -249,7 +250,7 @@ function showCategories(){
   var _cop=(_menuCoperto>0?'€'+_menuCoperto.toFixed(2).replace('.',','):'incluso');
   html+='<div style="background:#fff;border:1px solid #e8e5df;border-radius:12px;padding:14px 16px;text-align:center;margin-bottom:16px;">'
     +'<div style="font-size:14px;color:#444;font-weight:600;margin-bottom:8px;">🍽 Coperto <strong>'+_cop+'</strong></div>'
-    +'<div style="font-size:12px;color:#888;line-height:1.6;border-top:1px solid #f0ede6;padding-top:8px;">Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni.<br>Per allergie e intolleranze il personale è a vostra disposizione.</div>'
+    +'<div style="font-size:12px;color:#888;line-height:1.6;border-top:1px solid #f0ede6;padding-top:8px;">Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni (escluse le pizze).<br>Per allergie e intolleranze il personale è a vostra disposizione.</div>'
     +'</div>';
 
   // 4. griglia categorie
@@ -303,7 +304,17 @@ function showCategory(catEnc){
 
   var html='<div class="cat-section">';
   html+='<div class="cat-section-title"><span>'+catIcon(cat)+'</span>'+escHtml(cat)+'</div>';
+  if(cat==='Pizza'){
+    var _pzOrd=['Speciali','Bianche','Tradizionali'];
+    var _ix=function(p){var i=_pzOrd.indexOf(p.sottocategoria||'');return i<0?(p.sottocategoria?98:99):i;};
+    piatti=piatti.map(function(p,i){return {p:p,i:i};}).sort(function(a,b){return _ix(a.p)-_ix(b.p)||a.i-b.i;}).map(function(o){return o.p;});
+  }
+  var _lastSub=null;
   piatti.forEach(function(p){
+    if(cat==='Pizza'&&(p.sottocategoria||'')!==_lastSub){
+      _lastSub=p.sottocategoria||'';
+      if(_lastSub) html+='<div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b8722a;margin:18px 2px 8px;">'+escHtml(_lastSub)+'</div>';
+    }
     html+='<div class="dish-card"><div class="dish-body">';
     html+='<div class="dish-nome">'+escHtml(p.nome)+(p.surgelato?'<sup style="font-size:11px;color:#b8722a;font-weight:700;margin-left:3px;">*</sup>':'')+'</div>';
     // tag
@@ -327,6 +338,9 @@ function showCategory(catEnc){
     html+='<div class="dish-footer"><span class="dish-price">'+eur(p.prezzoVendita)+'</span>'+(badgesFooter?'<div style="display:flex;gap:5px;flex-wrap:wrap;">'+badgesFooter+'</div>':'')+'</div>';
     html+='</div>';
   });
+  if(cat==='Pizza'){
+    html+='<div style="font-size:12px;color:#777;font-style:italic;margin-top:16px;padding:10px 14px;background:#faf9f7;border-radius:10px;border:1px solid #eeebe4;line-height:1.7;">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente. La sostituzione di un ingrediente viene conteggiata come aggiunta.</div>';
+  }
   // nota surgelati in fondo a ogni categoria (solo se presenti)
   var hasSurgCat=piatti.some(function(p){return p.surgelato;});
   if(hasSurgCat){
