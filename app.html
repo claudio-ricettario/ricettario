@@ -5011,7 +5011,8 @@ function stampaMenuPDF(i){
   ];
   var allergPag='<div class="allerg-page">'
     +'<h2>Allergeni</h2>'
-    +'<p>Se soffri di allergie o intolleranze alimentari ti chiediamo di segnalarlo al nostro personale prima di ordinare — saremo felici di guidarti nella scelta.</p>'
+    +'<p style="font-size:10.5pt;font-weight:700;color:'+AMBRA+';">Se avete allergie o intolleranze al cibo rivolgetevi al Personale.</p>'
+    +'<p>Ti chiediamo di segnalarlo prima di ordinare — saremo felici di guidarti nella scelta.</p>'
     +'<p>La nostra cucina lavora quotidianamente con tutti i principali allergeni. Pur adottando le necessarie precauzioni, non possiamo escludere contaminazioni crociate con le sostanze elencate di seguito.</p>'
     +'<div class="allerg-warning"><span style="font-size:16px;line-height:1.3;">⚠️</span>'
     +'<p><strong>Attenzione celiaci:</strong> i piatti contrassegnati come "senza glutine" sono preparati con ingredienti privi di glutine, ma la cucina non è un laboratorio dedicato alla celiachia — non possiamo garantire l\'assenza totale di contaminazioni crociate.</p>'
@@ -9009,11 +9010,12 @@ function printMenuCompleto(){
   }
 
   /* ══ PAGINA 5 — Allergeni ══ */
-  var tutteCat=p1cats.concat(p2cats).concat(p3cats).concat(p4cats);
+  var tutteCat=p1cats.concat(p2cats).concat(p3cats).concat(p4cats).concat(['Pizza']);
   var hasSurg=tutteCat.some(function(cat){return (grouped[cat]||[]).some(function(p){return piattoContineSurgelati(p);});});
   html+='<div class="page allerg-page">'+headerHtml
     +'<h2>Allergeni</h2>'
-    +'<p>Se soffri di allergie o intolleranze alimentari ti chiediamo di segnalarlo al nostro personale prima di ordinare — saremo felici di guidarti nella scelta.</p>'
+    +'<p style="font-size:10.5pt;font-weight:700;color:'+AMBRA+';">Se avete allergie o intolleranze al cibo rivolgetevi al Personale.</p>'
+    +'<p>Ti chiediamo di segnalarlo prima di ordinare — saremo felici di guidarti nella scelta.</p>'
     +'<p>La nostra cucina lavora quotidianamente con tutti i principali allergeni. Pur adottando le necessarie precauzioni, non possiamo escludere contaminazioni crociate con le sostanze elencate di seguito.</p>'
     +'<div class="allerg-warning">'
     +'<span style="font-size:16px;line-height:1.3;">⚠️</span>'
@@ -9028,6 +9030,7 @@ function printMenuCompleto(){
         +'</div>';
     }).join('')
     +'</div>'
+    +'<p style="font-size:7pt;color:#999;text-align:center;margin-top:8pt;">Sostanze o prodotti che provocano allergie o intolleranze — Reg. UE 1169/2011, Allegato II</p>'
     +(hasSurg
       ?'<p class="allerg-note">(*) Alcune pietanze utilizzano ingredienti selezionati conservati in surgelazione. I prodotti cotti vengono sottoposti ad abbattimento rapido di temperatura per garantire sicurezza e qualità ottimale.</p>'
       :'<p class="allerg-note">I prodotti cotti vengono sottoposti ad abbattimento rapido di temperatura per garantire sicurezza e qualità ottimale.</p>')
