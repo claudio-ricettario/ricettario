@@ -250,7 +250,7 @@ function showCategories(){
   var _cop=(_menuCoperto>0?'€'+_menuCoperto.toFixed(2).replace('.',','):'incluso');
   html+='<div style="background:#fff;border:1px solid #e8e5df;border-radius:12px;padding:14px 16px;text-align:center;margin-bottom:16px;">'
     +'<div style="font-size:14px;color:#444;font-weight:600;margin-bottom:8px;">🍽 Coperto <strong>'+_cop+'</strong></div>'
-    +'<div style="font-size:12px;color:#888;line-height:1.6;border-top:1px solid #f0ede6;padding-top:8px;">Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni (escluse le pizze).<br>Per allergie e intolleranze il personale è a vostra disposizione.</div>'
+    +'<div style="font-size:12px;color:#888;line-height:1.6;border-top:1px solid #f0ede6;padding-top:8px;">Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni.<br>Per allergie e intolleranze il personale è a vostra disposizione.</div>'
     +'</div>';
 
   // 4. griglia categorie
@@ -339,7 +339,7 @@ function showCategory(catEnc){
     html+='</div>';
   });
   if(cat==='Pizza'){
-    html+='<div style="font-size:12px;color:#777;font-style:italic;margin-top:16px;padding:10px 14px;background:#faf9f7;border-radius:10px;border:1px solid #eeebe4;line-height:1.7;">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente. La sostituzione di un ingrediente viene conteggiata come aggiunta.</div>';
+    html+='<div style="font-size:12px;color:#777;font-style:italic;margin-top:16px;padding:10px 14px;background:#faf9f7;border-radius:10px;border:1px solid #eeebe4;line-height:1.7;">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente. La sostituzione di un ingrediente viene conteggiata come aggiunta.<br>Coperto '+(_menuCoperto>0?'€'+_menuCoperto.toFixed(2).replace('.',','):'incluso')+'</div>';
   }
   // nota surgelati in fondo a ogni categoria (solo se presenti)
   var hasSurgCat=piatti.some(function(p){return p.surgelato;});

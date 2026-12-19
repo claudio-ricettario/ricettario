@@ -8922,7 +8922,7 @@ function printMenuCompleto(){
     var qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data='+encodeURIComponent('https://www.miseenplacepro.it/menu.html');
     html+='<div style="column-span:all;margin-top:14pt;padding-top:8pt;border-top:1px solid #e0d0bc;">'
       +'<div style="font-size:7.5pt;color:#999;font-style:italic;text-align:center;margin-bottom:7pt;line-height:1.6;">'
-      +'Coperto €'+coperto.toFixed(2).replace('.',',')+' &nbsp;·&nbsp; Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni (escluse le pizze).<br>Per allergie e intolleranze il personale è a vostra disposizione.'
+      +'Coperto €'+coperto.toFixed(2).replace('.',',')+' &nbsp;·&nbsp; Per motivi organizzativi serviamo i nostri piatti come da menù, senza variazioni o sostituzioni.<br>Per allergie e intolleranze il personale è a vostra disposizione.'
       +'</div>'
       +'<div style="display:flex;align-items:center;justify-content:center;gap:10pt;">'
       +'<div style="text-align:center;">'
@@ -8952,7 +8952,7 @@ function printMenuCompleto(){
       if(s) html+='<div style="font-size:8.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:'+AMBRA+';text-align:center;margin:'+(i?'14pt':'2pt')+' 0 8pt;">'+esc(s)+'</div>';
       pzGroups[s].forEach(function(p){html+=renderDish(p);});
     });
-    html+='<div class="dolci-frase">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente.<br>La sostituzione di un ingrediente viene conteggiata come aggiunta.</div>';
+    html+='<div class="dolci-frase">Aggiunte da 1 a 5 euro a seconda dell\'ingrediente.<br>La sostituzione di un ingrediente viene conteggiata come aggiunta.<br>Coperto €'+coperto.toFixed(2).replace('.',',')+'</div>';
     html+='</div></div></div>';
   }
 
